@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <MainButtonDef>
+    <defName>AutoRituals_Rituals</defName>
+    <label>rituals</label>
+    <description>Choose which rituals your colonists start themselves, when, and who takes part.</description>
+    <tabWindowClass>AutoRituals.MainTabWindow_AutoRituals</tabWindowClass>
+    <order>36</order>
+    <closesWorldView>true</closesWorldView>
+  </MainButtonDef>
+</Defs>

@@ -1,0 +1,69 @@
+using Verse;
+
+namespace AutoRituals
+{
+    public enum ScheduleMode
+    {
+        AtHour,
+        Between,
+        WhenDue
+    }
+
+    public class RitualConfig : IExposable
+    {
+        public const int NoLimit = -1;
+        public const int MaxSpectatorsSetting = 30;
+
+        public bool enabled;
+        public ScheduleMode mode = ScheduleMode.Between;
+        public int hour = 18;
+        public int lateHours = 3;
+        public int from = 10;
+        public int to = 20;
+        public int minDays;
+        public bool waitOutPenalty = true;
+        public int minColonists = 1;
+        public float minMood;
+        public float minQuality;
+        public int maxSpectators = NoLimit;
+        public bool includeSleeping;
+        public bool respectAreas = true;
+        public bool includeSlaves = true;
+        public Thing? pinned;
+        public int lastStartTick = -1;
+
+        // Not saved: the last check's result, shown in the tab
+        public string status = "";
+        public bool statusBad;
+
+        public void SetStatus(string text, bool bad)
+        {
+            if (status == text && statusBad == bad) return;
+            status = text;
+            statusBad = bad;
+            AutoRitualsGame.Changed();
+        }
+
+        public void ExposeData()
+        {
+            if (Scribe.mode == LoadSaveMode.Saving && pinned != null && (pinned.Destroyed || !pinned.Spawned)) pinned = null;
+            Scribe_Values.Look(ref enabled, "enabled");
+            Scribe_Values.Look(ref mode, "mode", ScheduleMode.Between);
+            Scribe_Values.Look(ref hour, "hour", 18);
+            Scribe_Values.Look(ref lateHours, "lateHours", 3);
+            Scribe_Values.Look(ref from, "from", 10);
+            Scribe_Values.Look(ref to, "to", 20);
+            Scribe_Values.Look(ref minDays, "minDays");
+            Scribe_Values.Look(ref waitOutPenalty, "waitOutPenalty", true);
+            Scribe_Values.Look(ref minColonists, "minColonists", 1);
+            Scribe_Values.Look(ref minMood, "minMood");
+            Scribe_Values.Look(ref minQuality, "minQuality");
+            Scribe_Values.Look(ref maxSpectators, "maxSpectators", NoLimit);
+            Scribe_Values.Look(ref includeSleeping, "includeSleeping");
+            Scribe_Values.Look(ref respectAreas, "respectAreas", true);
+            Scribe_Values.Look(ref includeSlaves, "includeSlaves", true);
+            Scribe_References.Look(ref pinned, "pinned");
+            Scribe_Values.Look(ref lastStartTick, "lastStartTick", -1);
+        }
+    }
+}

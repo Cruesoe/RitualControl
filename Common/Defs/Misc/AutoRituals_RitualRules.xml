@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AutoRituals.RitualRulesDef>
+    <defName>AutoRituals_Vanilla</defName>
+    <never>
+      <li>ChildBirth</li>
+      <li>Execution</li>
+      <li>GladiatorDuel</li>
+      <li>GravshipLaunch</li>
+      <li>RoleChange</li>
+      <li>Trial</li>
+      <li>TrialMentalState</li>
+      <li>TrialPrisoner</li>
+    </never>
+    <caution>
+      <li>AnimaTreeLinking</li>
+      <li>BlindingCeremony</li>
+      <li>Conversion</li>
+      <li>ScarificationCeremony</li>
+      <li>TreeConnection</li>
+    </caution>
+  </AutoRituals.RitualRulesDef>
+</Defs>

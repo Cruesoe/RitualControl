@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AutoRituals.RitualRulesDef>
+    <defName>AutoRituals_TheseAreOurPeople</defName>
+    <never>
+      <li>TAOP_Precept_Appointment</li>
+    </never>
+    <caution>
+      <li>TAOP_Precept_Redemption</li>
+    </caution>
+    <cautionPrefixes>
+      <li>TAOP_Precept_Gov_</li>
+    </cautionPrefixes>
+  </AutoRituals.RitualRulesDef>
+</Defs>
