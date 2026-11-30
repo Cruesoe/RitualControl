@@ -1,19 +1,19 @@
-[b]Your colonists start rituals themselves, when you want them and with the colonists you allow.[/b]
+[b]Every ritual your colony can hold, in one tab: choose which ones your colonists start themselves, when, and who takes part.[/b]
 
 No more remembering to hold the festival, or a funeral that waits until you notice. It's built on [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3832843406]UI Rethemed - Core[/url] and matches the look of the UI Rethemed tabs.
 
 [h2]Features[/h2]
 [list]
-[*][b]Rituals tab:[/b] Every ritual of your ideoligions in one list, grouped by ideoligion, hidden rituals included. Each one shows its schedule or why it last couldn't start.
-[*][b]When:[/b] At a set hour (and up to a few hours late if something holds it up), once a day in a window of hours, or whenever possible. Set the fewest days between starts, and wait until a ritual is no longer "performed recently".
-[*][b]Only if:[/b] Enough colonists on the map, average mood high enough, and the expected quality the begin-ritual window would show high enough.
-[*][b]Who takes part:[/b] The most spectators (the ritual's own believers kept first), whether to wake sleepers, keep to allowed areas, and include slaves. A colonist who can't take part is left out rather than the whole ritual called off.
+[*][b]Rituals tab:[/b] Every ritual of your ideoligions is listed in one place, grouped by ideoligion and including hidden ones. Each shows its schedule, or why it last couldn't start.
+[*][b]When:[/b] A ritual can start at a set hour (and up to a few hours late if something holds it up), once a day in a window of hours, or whenever possible. You can set the fewest days between starts, and wait until a ritual is no longer "performed recently".
+[*][b]Only if:[/b] A ritual starts only with enough colonists on the map, a high enough average mood, and a high enough expected quality, as the begin-ritual window would show it.
+[*][b]Who takes part:[/b] Set the most spectators (the ritual's own believers are kept first), and whether to wake sleepers, keep to allowed areas and include slaves. A colonist who can't take part is left out, rather than the whole ritual being called off.
 [*][b]Where:[/b] Pin a preferred spot, or let the best one be chosen.
-[*][b]Start now:[/b] Start a ritual straight away on the current map with the colonists your settings allow.
+[*][b]Start now:[/b] Any ritual can be started straight away on the current map, with the colonists your settings allow.
 [*][b]The game's own way:[/b] Rituals start through their own begin-ritual window, so roles are filled as the game fills them and other mods' ritual changes still apply.
-[*][b]Speeches:[/b] Leader and throne speeches are led by the best free speaker, and their cooldown is used as usual.
+[*][b]Speeches:[/b] Leader and throne speeches are led by the best free speaker, and their cooldown applies as usual.
 [*][b]Psychic rituals (Anomaly):[/b] Psychic rituals you have researched are listed too, held at your psychic ritual spots with their usual cooldown and offering. Choose the invoker or let the most psychically sensitive colonist lead, set how many chant, and choose the target for rituals performed on someone. Rituals you haven't researched yet aren't shown.
-[*][b]Safe by design:[/b] Rituals that need a decision only you can make (trials, executions, role changes, births, gravship launches and the like) are never started automatically. Rituals that choose who they affect, such as scarification or conversion, and psychic rituals that bring trouble to your colony ask before being turned on.
+[*][b]Safe by design:[/b] Rituals that need a decision only you can make (trials, executions, role changes, births, gravship launches and the like) are listed but never started automatically. Rituals that choose who they affect, such as scarification or conversion, and psychic rituals that bring trouble to your colony ask before being turned on.
 [/list]
 
 [h2]Settings[/h2]
@@ -27,14 +27,3 @@ No more remembering to hold the festival, or a funeral that waits until you noti
 [h2]Compatibility[/h2]
 Supports [b]These Are Our People[/b]'s rituals. Its appointment, which needs you to choose a post, is never started automatically, and its government rituals and redemption ask before being turned on.
 Safe to add to or remove from an existing save.
-
-[h2]A note on AI[/h2]
-I have used AI in the development of my mods.
-
-I've spent 30 years of my adult life working in IT. I'm even part of an AI team. AI is here to stay, and it's a tool: used correctly, it makes development more streamlined. It doesn't replace human oversight, and it should not be used by those who don't understand its output.
-
-I understand the concerns some people have about AI, and I agree with many of them. AI should not be used for art. It should not be used to take people's jobs, or as an alternative to paying workers.
-
-I use it to streamline my development process: to analyze errors, to collect comments from Steam, Reddit and Discord, and to organize them into to-do lists. In short, it does what I can do, but quicker. Used correctly, it can greatly enhance the whole development process and life cycle.
-
-Ultimately, I make mods for myself, things I want. If you want them too, great.
