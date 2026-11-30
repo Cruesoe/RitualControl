@@ -175,8 +175,8 @@ namespace RitualControl
                     lineBad[entry] = isBad;
                 }
             }
-            if (selectedId >= 0 && catalog.Find(selectedId) == null) selectedId = -1;
-            if (selectedId < 0 && catalog.all.Count > 0) selectedId = catalog.all[0].id;
+            if (selectedId != -1 && catalog.Find(selectedId) == null) selectedId = -1;
+            if (selectedId == -1 && catalog.all.Count > 0) selectedId = catalog.all[0].id;
             stats.Clear();
             stats.Add(new SummaryStat(Texts.OnTex, on, Theme.HighlightGreen, Texts.onTitle, Texts.onTip));
             stats.Add(new SummaryStat(Texts.ProblemTex, bad, Theme.HighlightYellow, Texts.problemTitle, Texts.problemTip));
