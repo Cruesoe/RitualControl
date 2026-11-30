@@ -2,13 +2,6 @@ using Verse;
 
 namespace AutoRituals
 {
-    public enum ScheduleMode
-    {
-        AtHour,
-        Between,
-        WhenDue
-    }
-
     public class RitualConfig : IExposable
     {
         public const int NoLimit = -1;
