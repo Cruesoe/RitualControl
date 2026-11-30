@@ -41,6 +41,9 @@ namespace AutoRituals
         public static string spotTitle = "", spotAny = "", spotPin = "", spotPinTip = "", spotClear = "", spotNone = "", spotAbility = "";
         public static string startNow = "", startNowTip = "", startNowNoMap = "", started = "";
         public static string anytimeNote = "", dueNote = "", abilityNote = "", cautionNote = "", lastStatus = "";
+        public static string psychicHeading = "", psychicNote = "", cautionPsychicNote = "", cautionPsychicConfirm = "", pawnNone = "";
+        public static string invokerAny = "", invokerPick = "", invokerPickTip = "", invokerClear = "";
+        public static string targetNone = "", targetPick = "", targetPickTip = "", targetClear = "", maxChanters = "", maxChantersTip = "";
 
         public static void Load()
         {
@@ -112,6 +115,21 @@ namespace AutoRituals
             abilityNote = "AutoRituals_AbilityNote".Translate();
             cautionNote = "AutoRituals_CautionNote".Translate();
             lastStatus = "AutoRituals_LastStatus".Translate();
+            psychicHeading = "AutoRituals_PsychicHeading".Translate();
+            psychicNote = "AutoRituals_PsychicNote".Translate();
+            cautionPsychicNote = "AutoRituals_CautionPsychicNote".Translate();
+            cautionPsychicConfirm = "AutoRituals_CautionPsychicConfirm".Translate();
+            pawnNone = "AutoRituals_PawnNone".Translate();
+            invokerAny = "AutoRituals_InvokerAny".Translate();
+            invokerPick = "AutoRituals_InvokerPick".Translate();
+            invokerPickTip = "AutoRituals_InvokerPickTip".Translate();
+            invokerClear = "AutoRituals_InvokerClear".Translate();
+            targetNone = "AutoRituals_TargetNone".Translate();
+            targetPick = "AutoRituals_TargetPick".Translate();
+            targetPickTip = "AutoRituals_TargetPickTip".Translate();
+            targetClear = "AutoRituals_TargetClear".Translate();
+            maxChanters = "AutoRituals_MaxChanters".Translate();
+            maxChantersTip = "AutoRituals_MaxChantersTip".Translate();
         }
     }
 }

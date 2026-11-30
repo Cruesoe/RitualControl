@@ -7,7 +7,9 @@ namespace AutoRituals
 {
     public class RitualEntry
     {
-        public readonly Precept_Ritual precept;
+        public readonly int id;
+        public readonly Precept_Ritual? precept;
+        public readonly PsychicRitualDef_InvocationCircle? psychic;
         public readonly StartKind kind;
         public readonly AbilityDef? ability;
         public readonly string? locked;
@@ -18,6 +20,7 @@ namespace AutoRituals
         public RitualEntry(Precept_Ritual precept)
         {
             this.precept = precept;
+            id = precept.Id;
             ability = RitualCatalog.AbilityFor(precept.def);
             kind = precept.obligationTargetFilter != null ? StartKind.Spot
                 : precept.targetFilter != null && ability != null ? StartKind.Ability
@@ -31,9 +34,24 @@ namespace AutoRituals
             type = kindLabel == label ? "" : kindLabel;
         }
 
-        public Ideo Ideo => precept.ideo;
+        public RitualEntry(PsychicRitualDef_InvocationCircle psychic)
+        {
+            this.psychic = psychic;
+            // Precept IDs are positive, -1 means nothing selected
+            id = -2 - psychic.index;
+            kind = StartKind.Psychic;
+            if (RitualRulesDef.Never(psychic)) locked = "AutoRituals_Locked_Never".Translate();
+            else if (psychic.InvokerRole == null) locked = "AutoRituals_Locked_Unsupported".Translate();
+            caution = locked == null && RitualRulesDef.Caution(psychic);
+            label = psychic.LabelCap;
+            type = "";
+        }
 
-        public Texture2D Icon => precept.Icon;
+        public Ideo? Ideo => precept?.ideo;
+
+        public Texture2D Icon => precept != null ? precept.Icon : psychic!.uiIcon;
+
+        public Color Color => precept != null ? precept.ideo.Color : Color.white;
 
         private static bool ChangesRoles(Precept_Ritual precept)
         {

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI.Group;
 
 namespace AutoRituals
 {
@@ -19,7 +20,7 @@ namespace AutoRituals
             for (int i = 0; i < all.Count; i++)
             {
                 RitualEntry entry = all[i];
-                if (entry.locked != null || !game.TryGetConfig(entry.precept, out RitualConfig config) || !config.enabled) continue;
+                if (entry.locked != null || !game.TryGetConfig(entry, out RitualConfig config) || !config.enabled) continue;
                 if (!Due(config, map, out string waiting))
                 {
                     config.SetStatus(waiting, false);
@@ -98,12 +99,22 @@ namespace AutoRituals
             {
                 return "AutoRituals_Status_Gap".Translate((last + settings.gapHours * TicksPerHour - now).ToStringTicksToPeriod());
             }
-            if (Find.IdeoManager.GetActiveRituals(map).Count > 0) return "AutoRituals_Status_RitualRunning".Translate();
+            if (Find.IdeoManager.GetActiveRituals(map).Count > 0 || PsychicRitualRunning(map)) return "AutoRituals_Status_RitualRunning".Translate();
             if (GatheringsUtility.AnyLordJobPreventsNewRituals(map)) return "AutoRituals_Status_Gathering".Translate();
             if (settings.waitForSafety && map.dangerWatcher.DangerRating != StoryDanger.None) return "AutoRituals_Status_Danger".Translate();
             if (settings.waitForFires && FireInHome(map)) return "AutoRituals_Status_Fire".Translate();
             if (settings.waitForPatients && UrgentPatient(map)) return "AutoRituals_Status_Patient".Translate();
             return null;
+        }
+
+        private static bool PsychicRitualRunning(Map map)
+        {
+            List<Lord> lords = map.lordManager.lords;
+            for (int i = 0; i < lords.Count; i++)
+            {
+                if (lords[i].LordJob is LordJob_PsychicRitual && lords[i].faction == Faction.OfPlayer) return true;
+            }
+            return false;
         }
 
         private static bool FireInHome(Map map)

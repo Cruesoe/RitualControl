@@ -18,6 +18,12 @@
       <li>Conversion</li>
       <li>ScarificationCeremony</li>
       <li>TreeConnection</li>
+      <li>BloodRain</li>
+      <li>SkipAbductionPlayer</li>
+      <li>SummonFleshbeastsPlayer</li>
+      <li>SummonPitGate</li>
+      <li>SummonShamblers</li>
+      <li>VoidProvocation</li>
     </caution>
   </AutoRituals.RitualRulesDef>
 </Defs>

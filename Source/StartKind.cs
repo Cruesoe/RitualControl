@@ -4,6 +4,7 @@ namespace AutoRituals
     {
         Spot,
         Ability,
+        Psychic,
         Unsupported
     }
 }

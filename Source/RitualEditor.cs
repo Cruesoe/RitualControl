@@ -27,6 +27,8 @@ namespace AutoRituals
         private string heading = "";
         private string note = "";
         private string pinnedLabel = "";
+        private string invokerLabel = "";
+        private string targetLabel = "";
         private string status = "";
 
         public void Clear()
@@ -62,11 +64,12 @@ namespace AutoRituals
                 }
                 else
                 {
-                    if (entry.caution) Banner(ref y, x, width, Texts.ProblemTex, Texts.cautionNote, Theme.TextYellow);
+                    if (entry.caution) Banner(ref y, x, width, Texts.ProblemTex, entry.psychic != null ? Texts.cautionPsychicNote : Texts.cautionNote, Theme.TextYellow);
                     if (config.enabled && !status.NullOrEmpty()) Banner(ref y, x, width, config.statusBad ? Texts.ProblemTex : Texts.OnTex, status, config.statusBad ? Theme.TextYellow : Theme.TextDim);
                     Schedule(ref y, x, width, entry, config);
                     Conditions(ref y, x, width, config);
-                    People(ref y, x, width, config);
+                    if (entry.psychic != null) PsychicPeople(ref y, x, width, entry.psychic, config);
+                    else People(ref y, x, width, config);
                     Spot(ref y, x, width, entry, config);
                     if (edited)
                     {
@@ -89,8 +92,19 @@ namespace AutoRituals
             if (entry != shownEntry) scroll = Vector2.zero;
             shownEntry = entry;
             shownVersion = AutoRitualsGame.Version;
-            heading = entry.type.NullOrEmpty() ? entry.Ideo.name : entry.type + " - " + entry.Ideo.name;
-            note = entry.kind == StartKind.Ability ? Texts.abilityNote : entry.precept.isAnytime ? Texts.anytimeNote : Texts.dueNote;
+            if (entry.psychic != null)
+            {
+                heading = Texts.psychicHeading;
+                note = Texts.psychicNote + "\n\n" + entry.psychic.TimeAndOfferingLabel();
+                invokerLabel = config.invoker != null ? (string)"AutoRituals_InvokerChosen".Translate(config.invoker.Named("PAWN")) : Texts.invokerAny;
+                targetLabel = config.target != null ? (string)"AutoRituals_TargetChosen".Translate(config.target.Named("PAWN")) : Texts.targetNone;
+            }
+            else
+            {
+                Precept_Ritual precept = entry.precept!;
+                heading = entry.type.NullOrEmpty() ? precept.ideo.name : entry.type + " - " + precept.ideo.name;
+                note = entry.kind == StartKind.Ability ? Texts.abilityNote : precept.isAnytime ? Texts.anytimeNote : Texts.dueNote;
+            }
             Thing? pinned = config.pinned;
             pinnedLabel = pinned != null && pinned.Spawned ? (string)"AutoRituals_SpotPinned".Translate(pinned.LabelCap, pinned.Map.Parent.LabelCap) : Texts.spotAny;
             status = config.status.NullOrEmpty() ? "" : (string)"AutoRituals_LastStatus".Translate(config.status);
@@ -121,7 +135,7 @@ namespace AutoRituals
                     break;
             }
             config.minDays = IntSlider(ref y, x, width, 5, Texts.minDays, Texts.minDaysTip, config.minDays, 0, 30, Texts.Numbers);
-            if (entry.precept.isAnytime && entry.precept.def.useRepeatPenalty)
+            if (entry.precept != null && entry.precept.isAnytime && entry.precept.def.useRepeatPenalty)
             {
                 config.waitOutPenalty = TickRow(ref y, x, width, Texts.waitPenalty, Texts.waitPenaltyTip, config.waitOutPenalty);
             }
@@ -168,6 +182,78 @@ namespace AutoRituals
                 config.includeSlaves = TickRow(ref y, x, width, Texts.slaves, Texts.slavesTip, config.includeSlaves);
             }
             y += SectionGap;
+        }
+
+        private void PsychicPeople(ref float y, float x, float width, PsychicRitualDef_InvocationCircle def, RitualConfig config)
+        {
+            CoreWidgets.Section(ref y, x, width, Texts.peopleTitle);
+            y += 2f;
+            Map? map = Find.CurrentMap;
+            if (def.TargetRole != null)
+            {
+                PsychicRitualRoleDef targetRole = def.TargetRole;
+                PawnPick(ref y, x, width, targetLabel, config.target != null, Texts.targetPick, Texts.targetPickTip, Texts.targetClear, map,
+                    () => PawnMenu(PsychicStarter.PawnsFor(targetRole, map!, true), pawn => config.target = pawn, config),
+                    () => config.target = null);
+            }
+            PsychicRitualRoleDef invokerRole = def.InvokerRole;
+            PawnPick(ref y, x, width, invokerLabel, config.invoker != null, Texts.invokerPick, Texts.invokerPickTip, Texts.invokerClear, map,
+                () => PawnMenu(PsychicStarter.PawnsFor(invokerRole, map!, false), pawn => config.invoker = pawn, config),
+                () => config.invoker = null);
+            if (def.ChanterRole != null)
+            {
+                int most = def.ChanterRole.MaxCount;
+                int shown = config.maxChanters == RitualConfig.NoLimit ? most : Mathf.Min(config.maxChanters, most);
+                int picked = IntSliderText(ref y, x, width, 10, Texts.maxChanters, Texts.maxChantersTip, shown, 0, most, Texts.Numbers[Mathf.Clamp(shown, 0, Texts.Numbers.Length - 1)]);
+                int value = picked >= most ? RitualConfig.NoLimit : picked;
+                if (value != config.maxChanters)
+                {
+                    config.maxChanters = value;
+                    Changed(config);
+                }
+            }
+            config.includeSleeping = TickRow(ref y, x, width, Texts.sleeping, Texts.sleepingTip, config.includeSleeping);
+            config.respectAreas = TickRow(ref y, x, width, Texts.areas, Texts.areasTip, config.respectAreas);
+            if (ModsConfig.IdeologyActive)
+            {
+                config.includeSlaves = TickRow(ref y, x, width, Texts.slaves, Texts.slavesTip, config.includeSlaves);
+            }
+            y += SectionGap;
+        }
+
+        private static void PawnPick(ref float y, float x, float width, string line, bool chosen, string pick, string pickTip, string clear, Map? map, System.Action open, System.Action reset)
+        {
+            Line(ref y, x, width, line, chosen ? Theme.TextBright : Theme.TextDim);
+            float half = Mathf.Floor((width - 4f) / 2f);
+            if (CoreWidgets.Button(new Rect(x, y, half, ButtonHeight), pick, Texts.PeopleTex, Theme.HighlightGreen, map != null, pickTip))
+            {
+                Failsafe.Later(open);
+            }
+            if (CoreWidgets.Button(new Rect(x + half + 4f, y, width - half - 4f, ButtonHeight), clear, null, Theme.HighlightGray, chosen))
+            {
+                reset();
+                edited = true;
+            }
+            y += ButtonHeight + 6f;
+        }
+
+        private static void PawnMenu(List<Pawn> pawns, System.Action<Pawn> choose, RitualConfig config)
+        {
+            List<FloatMenuOption> options = new List<FloatMenuOption>();
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn pawn = pawns[i];
+                options.Add(new FloatMenuOption(pawn.LabelShortCap, () =>
+                {
+                    choose(pawn);
+                    Changed(config);
+                }, pawn, Color.white, MenuOptionPriority.Default, rect =>
+                {
+                    if (Mouse.IsOver(rect)) TargetHighlighter.Highlight(pawn, true, true, false);
+                }));
+            }
+            if (options.Count == 0) options.Add(new FloatMenuOption(Texts.pawnNone, null));
+            Find.WindowStack.Add(new FloatMenu(options));
         }
 
         private void Spot(ref float y, float x, float width, RitualEntry entry, RitualConfig config)

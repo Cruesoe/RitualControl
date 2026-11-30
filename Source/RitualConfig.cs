@@ -23,6 +23,9 @@ namespace AutoRituals
         public bool respectAreas = true;
         public bool includeSlaves = true;
         public Thing? pinned;
+        public Pawn? invoker;
+        public Pawn? target;
+        public int maxChanters = NoLimit;
         public int lastStartTick = -1;
 
         // Not saved: the last check's result, shown in the tab
@@ -39,7 +42,12 @@ namespace AutoRituals
 
         public void ExposeData()
         {
-            if (Scribe.mode == LoadSaveMode.Saving && pinned != null && (pinned.Destroyed || !pinned.Spawned)) pinned = null;
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                if (pinned != null && (pinned.Destroyed || !pinned.Spawned)) pinned = null;
+                if (Gone(invoker)) invoker = null;
+                if (Gone(target)) target = null;
+            }
             Scribe_Values.Look(ref enabled, "enabled");
             Scribe_Values.Look(ref mode, "mode", ScheduleMode.Between);
             Scribe_Values.Look(ref hour, "hour", 18);
@@ -56,7 +64,12 @@ namespace AutoRituals
             Scribe_Values.Look(ref respectAreas, "respectAreas", true);
             Scribe_Values.Look(ref includeSlaves, "includeSlaves", true);
             Scribe_References.Look(ref pinned, "pinned");
+            Scribe_References.Look(ref invoker, "invoker");
+            Scribe_References.Look(ref target, "target");
+            Scribe_Values.Look(ref maxChanters, "maxChanters", NoLimit);
             Scribe_Values.Look(ref lastStartTick, "lastStartTick", -1);
         }
+
+        public static bool Gone(Pawn? pawn) => pawn != null && (pawn.Dead || pawn.Destroyed || pawn.Discarded);
     }
 }

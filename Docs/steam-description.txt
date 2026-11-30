@@ -12,7 +12,8 @@ No more remembering to hold the festival, or a funeral that waits until you noti
 [*][b]Start now:[/b] Start a ritual straight away on the current map with the colonists your settings allow.
 [*][b]The game's own way:[/b] Rituals start through their own begin-ritual window, so roles are filled as the game fills them and other mods' ritual changes still apply.
 [*][b]Speeches:[/b] Leader and throne speeches are led by the best free speaker, and their cooldown is used as usual.
-[*][b]Safe by design:[/b] Rituals that need a decision only you can make (trials, executions, role changes, births, gravship launches and the like) are never started automatically. Rituals that choose who they affect, such as scarification or conversion, ask before being turned on.
+[*][b]Psychic rituals (Anomaly):[/b] Psychic rituals you have researched are listed too, held at your psychic ritual spots with their usual cooldown and offering. Choose the invoker or let the most psychically sensitive colonist lead, set how many chant, and choose the target for rituals performed on someone. Rituals you haven't researched yet aren't shown.
+[*][b]Safe by design:[/b] Rituals that need a decision only you can make (trials, executions, role changes, births, gravship launches and the like) are never started automatically. Rituals that choose who they affect, such as scarification or conversion, and psychic rituals that bring trouble to your colony ask before being turned on.
 [/list]
 
 [h2]Settings[/h2]

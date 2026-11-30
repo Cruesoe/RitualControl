@@ -4,7 +4,7 @@ using Verse;
 
 namespace AutoRituals
 {
-    // Game lifetime: owned by AutoRitualsGame, rebuilt when the player's ideoligions or their rituals change
+    // Game lifetime: owned by AutoRitualsGame, rebuilt when the player's ideoligions, their rituals or the known psychic rituals change
     public class RitualCatalog
     {
         // Session lifetime: ritual precept def to the ability that starts it
@@ -43,10 +43,13 @@ namespace AutoRituals
         public void SetFolded(RitualGroup group, bool value)
         {
             group.folded = value;
-            if (value) folded.Add(group.ideo.id);
-            else folded.Remove(group.ideo.id);
+            if (value) folded.Add(group.key);
+            else folded.Remove(group.key);
             Version++;
         }
+
+        // Only psychic rituals the player can already see on a ritual spot, so nothing unresearched is revealed
+        public static bool ShowsPsychic(PsychicRitualDef def) => ModsConfig.AnomalyActive && def is PsychicRitualDef_InvocationCircle && def.Visible;
 
         public void Refresh()
         {
@@ -70,6 +73,11 @@ namespace AutoRituals
                     if (precepts[i] is Precept_Ritual) hash = hash * 31 + precepts[i].Id;
                 }
             }
+            List<PsychicRitualDef> psychic = DefDatabase<PsychicRitualDef>.AllDefsListForReading;
+            for (int i = 0; i < psychic.Count; i++)
+            {
+                if (ShowsPsychic(psychic[i])) hash = hash * 31 + psychic[i].index + 1;
+            }
             return hash;
         }
 
@@ -83,7 +91,7 @@ namespace AutoRituals
             {
                 foreach (Ideo ideo in player.ideos.AllIdeos)
                 {
-                    RitualGroup group = new RitualGroup(ideo) { folded = folded.Contains(ideo.id) };
+                    RitualGroup group = new RitualGroup(ideo);
                     List<Precept> precepts = ideo.PreceptsListForReading;
                     for (int i = 0; i < precepts.Count; i++)
                     {
@@ -91,19 +99,33 @@ namespace AutoRituals
                         RitualEntry entry = new RitualEntry(ritual);
                         group.entries.Add(entry);
                     }
-                    if (group.entries.Count == 0) continue;
-                    // Rituals that can run first, then by name
-                    group.entries.SortBy(e => e.locked == null ? 0 : 1, e => e.label);
-                    groups.Add(group);
-                    for (int i = 0; i < group.entries.Count; i++)
-                    {
-                        all.Add(group.entries[i]);
-                        byId[group.entries[i].precept.Id] = group.entries[i];
-                    }
+                    Add(group);
                 }
             }
+            RitualGroup? psychicGroup = null;
+            foreach (PsychicRitualDef def in DefDatabase<PsychicRitualDef>.AllDefsListForReading)
+            {
+                if (!ShowsPsychic(def)) continue;
+                psychicGroup ??= new RitualGroup("AutoRituals_PsychicGroup".Translate(), def.uiIcon);
+                psychicGroup.entries.Add(new RitualEntry((PsychicRitualDef_InvocationCircle)def));
+            }
+            if (psychicGroup != null) Add(psychicGroup);
             Version++;
             AutoRitualsGame.Changed();
+        }
+
+        private void Add(RitualGroup group)
+        {
+            if (group.entries.Count == 0) return;
+            group.folded = folded.Contains(group.key);
+            // Rituals that can run first, then by name
+            group.entries.SortBy(e => e.locked == null ? 0 : 1, e => e.label);
+            groups.Add(group);
+            for (int i = 0; i < group.entries.Count; i++)
+            {
+                all.Add(group.entries[i]);
+                byId[group.entries[i].id] = group.entries[i];
+            }
         }
     }
 }

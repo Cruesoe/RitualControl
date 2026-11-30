@@ -131,7 +131,7 @@ namespace AutoRituals
             DrawList(new Rect(body.x, body.y, listWidth, body.height), game);
             Rect editorRect = new Rect(body.x + listWidth + Pad, body.y, body.width - listWidth - Pad, body.height);
             RitualEntry? selected = game.catalog.Find(selectedId);
-            editor.Draw(editorRect, selected, selected == null ? null : game.ConfigFor(selected.precept));
+            editor.Draw(editorRect, selected, selected == null ? null : game.ConfigFor(selected));
         }
 
         // Row texts and title counts change only when a status, a setting or the rituals change
@@ -160,7 +160,7 @@ namespace AutoRituals
                     {
                         line = Texts.locked;
                     }
-                    else if (!game.TryGetConfig(entry.precept, out RitualConfig config) || !config.enabled)
+                    else if (!game.TryGetConfig(entry, out RitualConfig config) || !config.enabled)
                     {
                         line = Texts.off;
                     }
@@ -176,7 +176,7 @@ namespace AutoRituals
                 }
             }
             if (selectedId >= 0 && catalog.Find(selectedId) == null) selectedId = -1;
-            if (selectedId < 0 && catalog.all.Count > 0) selectedId = catalog.all[0].precept.Id;
+            if (selectedId < 0 && catalog.all.Count > 0) selectedId = catalog.all[0].id;
             stats.Clear();
             stats.Add(new SummaryStat(Texts.OnTex, on, Theme.HighlightGreen, Texts.onTitle, Texts.onTip));
             stats.Add(new SummaryStat(Texts.ProblemTex, bad, Theme.HighlightYellow, Texts.problemTitle, Texts.problemTip));
@@ -203,8 +203,8 @@ namespace AutoRituals
                     Rect head = new Rect(view.x, y, width, GroupHeight);
                     float hover = CoreWidgets.GroupRow(head, group.folded);
                     Rect iconRect = new Rect(head.x + 24f, head.y + 4f, GroupHeight - 8f, GroupHeight - 8f);
-                    CoreWidgets.DrawIcon(iconRect, group.ideo.Icon, group.ideo.Color);
-                    Theme.LabelTruncated(new Rect(iconRect.xMax + 6f, head.y, head.width - iconRect.xMax - 12f + head.x, head.height), group.ideo.name, TextAnchor.MiddleLeft, Color.Lerp(Theme.TextDim, Theme.TextBright, hover));
+                    CoreWidgets.DrawIcon(iconRect, group.ideo?.Icon ?? group.icon, group.ideo?.Color ?? group.color);
+                    Theme.LabelTruncated(new Rect(iconRect.xMax + 6f, head.y, head.width - iconRect.xMax - 12f + head.x, head.height), group.ideo?.name ?? group.name, TextAnchor.MiddleLeft, Color.Lerp(Theme.TextDim, Theme.TextBright, hover));
                     if (Widgets.ButtonInvisible(head))
                     {
                         RitualGroup clicked = group;
@@ -228,11 +228,11 @@ namespace AutoRituals
 
         private void Row(Rect rect, RitualEntry entry, bool odd, AutoRitualsGame game)
         {
-            bool selected = entry.precept.Id == selectedId;
+            bool selected = entry.id == selectedId;
             float hover = CoreWidgets.ListRow(rect, selected, odd, Theme.HighlightGreen);
-            bool on = entry.locked == null && game.TryGetConfig(entry.precept, out RitualConfig existing) && existing.enabled;
+            bool on = entry.locked == null && game.TryGetConfig(entry, out RitualConfig existing) && existing.enabled;
             Rect iconRect = new Rect(rect.x + 8f, rect.y + (rect.height - 28f) / 2f, 28f, 28f);
-            CoreWidgets.DrawIcon(iconRect, entry.Icon, entry.locked == null ? entry.Ideo.Color : Theme.TextFaint);
+            CoreWidgets.DrawIcon(iconRect, entry.Icon, entry.locked == null ? entry.Color : Theme.TextFaint);
 
             Rect switchRect = new Rect(rect.xMax - SwitchWidth - 10f, rect.y + (rect.height - SwitchHeight) / 2f, SwitchWidth, SwitchHeight);
             float textX = iconRect.xMax + 8f;
@@ -260,20 +260,20 @@ namespace AutoRituals
             }
             if (Widgets.ButtonInvisible(rect))
             {
-                selectedId = entry.precept.Id;
+                selectedId = entry.id;
             }
         }
 
         private void Toggle(RitualEntry entry, AutoRitualsGame game)
         {
-            selectedId = entry.precept.Id;
-            RitualConfig config = game.ConfigFor(entry.precept);
+            selectedId = entry.id;
+            RitualConfig config = game.ConfigFor(entry);
             if (config.enabled || !entry.caution)
             {
                 SetEnabled(config, !config.enabled);
                 return;
             }
-            Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(Texts.cautionConfirm, () => SetEnabled(config, true), destructive: true));
+            Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(entry.psychic != null ? Texts.cautionPsychicConfirm : Texts.cautionConfirm, () => SetEnabled(config, true), destructive: true));
         }
 
         public static void SetEnabled(RitualConfig config, bool value)

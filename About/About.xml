@@ -24,7 +24,7 @@ Adds a Rituals tab listing every ritual of your ideoligions, hidden ones include
 
 Rituals start through the game's own begin-ritual window, so roles are filled as the game would fill them. Nothing starts while the map is in danger, while something in the home area burns or while a patient needs urgent tending, and colonists doctoring or firefighting are never called away; each of these can be changed in the mod settings. Rituals that need a decision only you can make (trials, executions, role changes, gravship launches and the like) are never started automatically, and rituals that choose who they affect ask before being turned on.
 
-Speeches started by an ability (leader and throne speeches) are led by the best free speaker. Supports These Are Our People's rituals.
+Speeches started by an ability (leader and throne speeches) are led by the best free speaker. With Anomaly, psychic rituals you have researched are listed too: choose the invoker or let the most psychically sensitive colonist lead, set how many chant, and choose the target for rituals performed on someone. Supports These Are Our People's rituals.
 
 Needs UI Rethemed - Core. Safe to add to or remove from an existing save.</description>
 </ModMetaData>

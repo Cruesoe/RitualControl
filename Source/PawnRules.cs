@@ -7,7 +7,7 @@ namespace AutoRituals
     // Who an automatic start may take from what they're doing
     public static class PawnRules
     {
-        public static string? WhyNot(Pawn pawn, RitualConfig config, TargetInfo target, Precept_Ritual ritual)
+        public static string? WhyNot(Pawn pawn, RitualConfig config, TargetInfo target, bool ignoreTemperature)
         {
             if (pawn.RaceProps.Animal) return null;
             if (pawn.Drafted) return "AutoRituals_Pawn_Drafted".Translate(pawn.Named("PAWN"));
@@ -22,7 +22,7 @@ namespace AutoRituals
             {
                 Area? area = pawn.playerSettings?.EffectiveAreaRestrictionInPawnCurrentMap;
                 if (config.respectAreas && area != null && !area[target.Cell]) return "AutoRituals_Pawn_Area".Translate(pawn.Named("PAWN"));
-                if (!ritual.ignoreExtremeTemperatures && !pawn.SafeTemperatureRange().IncludesEpsilon(target.Cell.GetTemperature(target.Map)))
+                if (!ignoreTemperature && !pawn.SafeTemperatureRange().IncludesEpsilon(target.Cell.GetTemperature(target.Map)))
                 {
                     return "AutoRituals_Pawn_Temperature".Translate(pawn.Named("PAWN"));
                 }

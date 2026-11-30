@@ -35,11 +35,12 @@ namespace AutoRituals
         {
             try
             {
+                if (entry.kind == StartKind.Psychic) return PsychicStarter.TryStart(entry, config, map, forced, out reason);
                 return TryStartInner(entry, config, map, forced, out reason);
             }
             catch (Exception ex)
             {
-                Log.ErrorOnce("[Auto Rituals] Couldn't start " + entry.label + ": " + ex, entry.precept.Id ^ 0x2A1F);
+                Log.ErrorOnce("[Auto Rituals] Couldn't start " + entry.label + ": " + ex, entry.id ^ 0x2A1F);
                 reason = "AutoRituals_Status_Error".Translate();
                 return false;
             }
@@ -52,7 +53,7 @@ namespace AutoRituals
 
         private static bool TryStartInner(RitualEntry entry, RitualConfig config, Map map, bool forced, out string reason)
         {
-            Precept_Ritual ritual = entry.precept;
+            Precept_Ritual ritual = entry.precept!;
             if (entry.locked != null)
             {
                 reason = entry.locked;
@@ -175,7 +176,7 @@ namespace AutoRituals
         // Fills candidates with usable spots on the map, the pinned spot first
         private static string? Spots(RitualEntry entry, RitualConfig config, Map map)
         {
-            Precept_Ritual ritual = entry.precept;
+            Precept_Ritual ritual = entry.precept!;
             RitualObligationTargetFilter filter = ritual.obligationTargetFilter;
             if (!ritual.activeObligations.NullOrEmpty())
             {
@@ -227,6 +228,7 @@ namespace AutoRituals
         // Spots any ritual could use on the map right now, for the pin menu
         public static List<TargetInfo> UsableSpots(RitualEntry entry, Map map)
         {
+            if (entry.kind == StartKind.Psychic) return PsychicStarter.UsableSpots(entry, map);
             List<TargetInfo> found = new List<TargetInfo>();
             if (entry.kind != StartKind.Spot) return found;
             try
@@ -247,7 +249,7 @@ namespace AutoRituals
         // Fills candidates with colonists who can use the ritual's ability, best speakers first
         private static string? Organizers(RitualEntry entry, RitualConfig config, Map map)
         {
-            Precept_Ritual ritual = entry.precept;
+            Precept_Ritual ritual = entry.precept!;
             pawns.Clear();
             pawns.AddRange(map.mapPawns.FreeColonistsSpawned);
             pawns.SortByDescending(p => p.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0);
@@ -265,7 +267,7 @@ namespace AutoRituals
                     firstFail ??= canCast.Reason.NullOrEmpty() ? "AutoRituals_Status_AbilityNotReady".Translate(pawn.Named("PAWN")).ToString() : canCast.Reason;
                     continue;
                 }
-                string? why = PawnRules.WhyNot(pawn, config, TargetInfo.Invalid, ritual);
+                string? why = PawnRules.WhyNot(pawn, config, TargetInfo.Invalid, ritual.ignoreExtremeTemperatures);
                 if (why != null)
                 {
                     firstFail ??= why;
@@ -291,7 +293,7 @@ namespace AutoRituals
             for (int i = 0; i < pawns.Count; i++)
             {
                 Pawn pawn = pawns[i];
-                string? why = PawnRules.WhyNot(pawn, config, target, ritual);
+                string? why = PawnRules.WhyNot(pawn, config, target, ritual.ignoreExtremeTemperatures);
                 if (why == null) continue;
                 if (assignments.Forced(pawn) || assignments.Required(pawn)) return why;
                 assignments.RemoveParticipant(pawn);
@@ -307,7 +309,7 @@ namespace AutoRituals
                     pawns.Clear();
                     foreach (Pawn candidate in assignments.CandidatesForRole(role, target))
                     {
-                        if (!assignments.PawnParticipating(candidate) && PawnRules.WhyNot(candidate, config, target, ritual) == null) pawns.Add(candidate);
+                        if (!assignments.PawnParticipating(candidate) && PawnRules.WhyNot(candidate, config, target, ritual.ignoreExtremeTemperatures) == null) pawns.Add(candidate);
                     }
                     role.OrderByDesirability(pawns);
                     for (int i = 0; i < pawns.Count; i++)

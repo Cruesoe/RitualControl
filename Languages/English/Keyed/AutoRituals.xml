@@ -3,7 +3,7 @@
   <AutoRituals_Off>Off</AutoRituals_Off>
   <AutoRituals_Locked>Can't be started automatically</AutoRituals_Locked>
   <AutoRituals_NoLimit>No limit</AutoRituals_NoLimit>
-  <AutoRituals_NothingSelected>Your ideoligions have no rituals.</AutoRituals_NothingSelected>
+  <AutoRituals_NothingSelected>Your colony has no rituals yet.</AutoRituals_NothingSelected>
   <AutoRituals_Failed>The rituals tab ran into a problem and was turned off for this session. It can be turned back on in UI Rethemed - Core's settings.</AutoRituals_Failed>
   <AutoRituals_ListTitle>Rituals</AutoRituals_ListTitle>
   <AutoRituals_OnTitle>Automatic</AutoRituals_OnTitle>
@@ -75,6 +75,25 @@
   <AutoRituals_CautionNote>Started automatically, this ritual chooses who it affects by itself. Check its roles in the begin-ritual window before turning it on.</AutoRituals_CautionNote>
   <AutoRituals_LastStatus>Last check: {0}</AutoRituals_LastStatus>
 
+  <AutoRituals_PsychicGroup>Psychic rituals</AutoRituals_PsychicGroup>
+  <AutoRituals_PsychicHeading>Psychic ritual</AutoRituals_PsychicHeading>
+  <AutoRituals_PsychicNote>Held at one of your psychic ritual spots. Its cooldown and offering apply as usual.</AutoRituals_PsychicNote>
+  <AutoRituals_CautionPsychicNote>Started automatically, this ritual takes effect without you choosing the moment. Read its description before turning it on.</AutoRituals_CautionPsychicNote>
+  <AutoRituals_CautionPsychicConfirm>Started automatically, this ritual takes effect without you choosing the moment, and its effects can't be undone.\n\nTurn it on anyway?</AutoRituals_CautionPsychicConfirm>
+  <AutoRituals_PawnNone>No one on this map can take this role</AutoRituals_PawnNone>
+  <AutoRituals_InvokerAny>Invoker: the most psychically sensitive</AutoRituals_InvokerAny>
+  <AutoRituals_InvokerChosen>Invoker: {PAWN_labelShort}</AutoRituals_InvokerChosen>
+  <AutoRituals_InvokerPick>Choose invoker...</AutoRituals_InvokerPick>
+  <AutoRituals_InvokerPickTip>Choose a colonist on this map to lead the ritual. Otherwise the most psychically sensitive colonist free at the time leads it.</AutoRituals_InvokerPickTip>
+  <AutoRituals_InvokerClear>Any invoker</AutoRituals_InvokerClear>
+  <AutoRituals_TargetNone>Target: none chosen</AutoRituals_TargetNone>
+  <AutoRituals_TargetChosen>Target: {PAWN_labelShort}</AutoRituals_TargetChosen>
+  <AutoRituals_TargetPick>Choose target...</AutoRituals_TargetPick>
+  <AutoRituals_TargetPickTip>Choose who this ritual is performed on. It never starts until a target is chosen.</AutoRituals_TargetPickTip>
+  <AutoRituals_TargetClear>Clear target</AutoRituals_TargetClear>
+  <AutoRituals_MaxChanters>Most chanters</AutoRituals_MaxChanters>
+  <AutoRituals_MaxChantersTip>Chanters add power to the ritual. The most psychically sensitive free colonists chant, up to this many; the rest stay at work.</AutoRituals_MaxChantersTip>
+
   <AutoRituals_Summary_AtHour>At {0}</AutoRituals_Summary_AtHour>
   <AutoRituals_Summary_AtHourLate>At {0}, up to {1} h late</AutoRituals_Summary_AtHourLate>
   <AutoRituals_Summary_Between>Once a day between {0} and {1}</AutoRituals_Summary_Between>
@@ -102,6 +121,11 @@
   <AutoRituals_Status_CantBegin>The ritual can't begin</AutoRituals_Status_CantBegin>
   <AutoRituals_Status_LowQuality>Expected quality {0}, below {1}</AutoRituals_Status_LowQuality>
   <AutoRituals_Status_DidntStart>The ritual didn't start</AutoRituals_Status_DidntStart>
+  <AutoRituals_Status_ViewMap>Only starts while its map is the one on screen</AutoRituals_Status_ViewMap>
+  <AutoRituals_Status_NoTarget>No target chosen</AutoRituals_Status_NoTarget>
+  <AutoRituals_Status_TargetAway>{PAWN_labelShort}, the target, isn't on this map</AutoRituals_Status_TargetAway>
+  <AutoRituals_Status_InvokerAway>{PAWN_labelShort}, the invoker, isn't on this map</AutoRituals_Status_InvokerAway>
+  <AutoRituals_Status_NoInvoker>No colonist can invoke it right now</AutoRituals_Status_NoInvoker>
   <AutoRituals_Status_Error>Something went wrong; see the log</AutoRituals_Status_Error>
 
   <AutoRituals_Pawn_Drafted>{PAWN_labelShort} is drafted</AutoRituals_Pawn_Drafted>
