@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <AutoRituals.RitualRulesDef>
-    <defName>AutoRituals_Vanilla</defName>
+  <RitualControl.RitualRulesDef>
+    <defName>RitualControl_Vanilla</defName>
     <never>
       <li>ChildBirth</li>
       <li>Execution</li>
@@ -25,5 +25,5 @@
       <li>SummonShamblers</li>
       <li>VoidProvocation</li>
     </caution>
-  </AutoRituals.RitualRulesDef>
+  </RitualControl.RitualRulesDef>
 </Defs>

@@ -2,17 +2,17 @@ using UIRethemed.Core;
 using UnityEngine;
 using Verse;
 
-namespace AutoRituals
+namespace RitualControl
 {
-    public class AutoRitualsMod : Mod
+    public class RitualControlMod : Mod
     {
-        public static AutoRitualsMod? Instance { get; private set; }
-        public static AutoRitualsSettings Settings { get; private set; } = null!;
+        public static RitualControlMod? Instance { get; private set; }
+        public static RitualControlSettings Settings { get; private set; } = null!;
 
-        public AutoRitualsMod(ModContentPack content) : base(content)
+        public RitualControlMod(ModContentPack content) : base(content)
         {
             Instance = this;
-            Settings = GetSettings<AutoRitualsSettings>();
+            Settings = GetSettings<RitualControlSettings>();
         }
 
         public override string SettingsCategory() => Content.Name;

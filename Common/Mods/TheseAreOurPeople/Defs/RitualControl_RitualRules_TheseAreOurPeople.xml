@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <AutoRituals.RitualRulesDef>
-    <defName>AutoRituals_TheseAreOurPeople</defName>
+  <RitualControl.RitualRulesDef>
+    <defName>RitualControl_TheseAreOurPeople</defName>
     <never>
       <li>TAOP_Precept_Appointment</li>
     </never>
@@ -11,5 +11,5 @@
     <cautionPrefixes>
       <li>TAOP_Precept_Gov_</li>
     </cautionPrefixes>
-  </AutoRituals.RitualRulesDef>
+  </RitualControl.RitualRulesDef>
 </Defs>

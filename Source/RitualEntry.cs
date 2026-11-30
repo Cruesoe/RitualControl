@@ -3,7 +3,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace AutoRituals
+namespace RitualControl
 {
     public class RitualEntry
     {
@@ -25,9 +25,9 @@ namespace AutoRituals
             kind = precept.obligationTargetFilter != null ? StartKind.Spot
                 : precept.targetFilter != null && ability != null ? StartKind.Ability
                 : StartKind.Unsupported;
-            if (RitualRulesDef.Never(precept.def)) locked = "AutoRituals_Locked_Never".Translate();
-            else if (ChangesRoles(precept)) locked = "AutoRituals_Locked_RoleChange".Translate();
-            else if (kind == StartKind.Unsupported) locked = "AutoRituals_Locked_Unsupported".Translate();
+            if (RitualRulesDef.Never(precept.def)) locked = "RitualControl_Locked_Never".Translate();
+            else if (ChangesRoles(precept)) locked = "RitualControl_Locked_RoleChange".Translate();
+            else if (kind == StartKind.Unsupported) locked = "RitualControl_Locked_Unsupported".Translate();
             caution = locked == null && RitualRulesDef.Caution(precept.def);
             label = precept.LabelCap;
             string kindLabel = (precept.shortDescOverride ?? precept.def.label ?? "").CapitalizeFirst();
@@ -40,8 +40,8 @@ namespace AutoRituals
             // Precept IDs are positive, -1 means nothing selected
             id = -2 - psychic.index;
             kind = StartKind.Psychic;
-            if (RitualRulesDef.Never(psychic)) locked = "AutoRituals_Locked_Never".Translate();
-            else if (psychic.InvokerRole == null) locked = "AutoRituals_Locked_Unsupported".Translate();
+            if (RitualRulesDef.Never(psychic)) locked = "RitualControl_Locked_Never".Translate();
+            else if (psychic.InvokerRole == null) locked = "RitualControl_Locked_Unsupported".Translate();
             caution = locked == null && RitualRulesDef.Caution(psychic);
             label = psychic.LabelCap;
             type = "";

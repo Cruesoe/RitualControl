@@ -4,7 +4,7 @@ using UIRethemed.Core;
 using UnityEngine;
 using Verse;
 
-namespace AutoRituals
+namespace RitualControl
 {
     // The right-hand panel: one ritual's schedule, conditions and who joins
     public class RitualEditor
@@ -88,16 +88,16 @@ namespace AutoRituals
 
         private void Relabel(RitualEntry entry, RitualConfig config)
         {
-            if (entry == shownEntry && shownVersion == AutoRitualsGame.Version) return;
+            if (entry == shownEntry && shownVersion == RitualControlGame.Version) return;
             if (entry != shownEntry) scroll = Vector2.zero;
             shownEntry = entry;
-            shownVersion = AutoRitualsGame.Version;
+            shownVersion = RitualControlGame.Version;
             if (entry.psychic != null)
             {
                 heading = Texts.psychicHeading;
                 note = Texts.psychicNote + "\n\n" + entry.psychic.TimeAndOfferingLabel();
-                invokerLabel = config.invoker != null ? (string)"AutoRituals_InvokerChosen".Translate(config.invoker.Named("PAWN")) : Texts.invokerAny;
-                targetLabel = config.target != null ? (string)"AutoRituals_TargetChosen".Translate(config.target.Named("PAWN")) : Texts.targetNone;
+                invokerLabel = config.invoker != null ? (string)"RitualControl_InvokerChosen".Translate(config.invoker.Named("PAWN")) : Texts.invokerAny;
+                targetLabel = config.target != null ? (string)"RitualControl_TargetChosen".Translate(config.target.Named("PAWN")) : Texts.targetNone;
             }
             else
             {
@@ -106,8 +106,8 @@ namespace AutoRituals
                 note = entry.kind == StartKind.Ability ? Texts.abilityNote : precept.isAnytime ? Texts.anytimeNote : Texts.dueNote;
             }
             Thing? pinned = config.pinned;
-            pinnedLabel = pinned != null && pinned.Spawned ? (string)"AutoRituals_SpotPinned".Translate(pinned.LabelCap, pinned.Map.Parent.LabelCap) : Texts.spotAny;
-            status = config.status.NullOrEmpty() ? "" : (string)"AutoRituals_LastStatus".Translate(config.status);
+            pinnedLabel = pinned != null && pinned.Spawned ? (string)"RitualControl_SpotPinned".Translate(pinned.LabelCap, pinned.Map.Parent.LabelCap) : Texts.spotAny;
+            status = config.status.NullOrEmpty() ? "" : (string)"RitualControl_LastStatus".Translate(config.status);
         }
 
         private void Schedule(ref float y, float x, float width, RitualEntry entry, RitualConfig config)
@@ -328,7 +328,7 @@ namespace AutoRituals
         {
             config.status = "";
             config.statusBad = false;
-            AutoRitualsGame.Changed();
+            RitualControlGame.Changed();
         }
 
         private static void Line(ref float y, float x, float width, string text, Color color)

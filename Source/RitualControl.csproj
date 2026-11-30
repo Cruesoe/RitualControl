@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <RootNamespace>AutoRituals</RootNamespace>
-    <AssemblyName>AutoRituals</AssemblyName>
+    <RootNamespace>RitualControl</RootNamespace>
+    <AssemblyName>RitualControl</AssemblyName>
     <Nullable>enable</Nullable>
     <UseHarmony>false</UseHarmony>
     <UnityModules>CoreModule;IMGUIModule;TextRenderingModule</UnityModules>

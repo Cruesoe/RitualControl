@@ -1,6 +1,6 @@
 using Verse;
 
-namespace AutoRituals
+namespace RitualControl
 {
     public static class ScheduleText
     {
@@ -10,12 +10,12 @@ namespace AutoRituals
             {
                 case ScheduleMode.AtHour:
                     return config.lateHours > 0
-                        ? "AutoRituals_Summary_AtHourLate".Translate(Texts.Hours[config.hour], config.lateHours)
-                        : "AutoRituals_Summary_AtHour".Translate(Texts.Hours[config.hour]);
+                        ? "RitualControl_Summary_AtHourLate".Translate(Texts.Hours[config.hour], config.lateHours)
+                        : "RitualControl_Summary_AtHour".Translate(Texts.Hours[config.hour]);
                 case ScheduleMode.Between:
-                    return "AutoRituals_Summary_Between".Translate(Texts.Hours[config.from], Texts.Hours[config.to]);
+                    return "RitualControl_Summary_Between".Translate(Texts.Hours[config.from], Texts.Hours[config.to]);
                 default:
-                    return "AutoRituals_Summary_WhenDue".Translate();
+                    return "RitualControl_Summary_WhenDue".Translate();
             }
         }
     }

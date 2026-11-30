@@ -1,6 +1,6 @@
 using Verse;
 
-namespace AutoRituals
+namespace RitualControl
 {
     public class RitualConfig : IExposable
     {
@@ -37,7 +37,7 @@ namespace AutoRituals
             if (status == text && statusBad == bad) return;
             status = text;
             statusBad = bad;
-            AutoRitualsGame.Changed();
+            RitualControlGame.Changed();
         }
 
         public void ExposeData()

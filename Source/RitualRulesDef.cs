@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Verse;
 
-namespace AutoRituals
+namespace RitualControl
 {
     // Rituals that are never started automatically, or that warn before being turned on
     public class RitualRulesDef : Def

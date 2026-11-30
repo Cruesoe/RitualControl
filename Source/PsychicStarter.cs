@@ -5,7 +5,7 @@ using RimWorld;
 using Verse;
 using Verse.AI.Group;
 
-namespace AutoRituals
+namespace RitualControl
 {
     // Starts an Anomaly psychic ritual as its begin window would, filling the roles that window leaves to the player
     public static class PsychicStarter
@@ -42,7 +42,7 @@ namespace AutoRituals
             }
             if (!def.Visible)
             {
-                reason = "AutoRituals_Status_CantBegin".Translate();
+                reason = "RitualControl_Status_CantBegin".Translate();
                 return false;
             }
             if (!forced)
@@ -62,13 +62,13 @@ namespace AutoRituals
             }
             if (map != Find.CurrentMap && OwnLord(def))
             {
-                reason = "AutoRituals_Status_ViewMap".Translate();
+                reason = "RitualControl_Status_ViewMap".Translate();
                 return false;
             }
             string? none = Spots(def, config, map);
             if (spots.Count == 0)
             {
-                reason = none ?? "AutoRituals_Status_NoSpot".Translate();
+                reason = none ?? "RitualControl_Status_NoSpot".Translate();
                 return false;
             }
 
@@ -88,7 +88,7 @@ namespace AutoRituals
                 def.CalculateMaxPower(assignments, null, out float power);
                 if (!forced && power < config.minQuality)
                 {
-                    firstFail ??= "AutoRituals_Status_LowQuality".Translate(power.ToStringPercent(), config.minQuality.ToStringPercent());
+                    firstFail ??= "RitualControl_Status_LowQuality".Translate(power.ToStringPercent(), config.minQuality.ToStringPercent());
                     continue;
                 }
                 if (power > bestPower)
@@ -99,18 +99,18 @@ namespace AutoRituals
             }
             if (best == null)
             {
-                reason = firstFail ?? "AutoRituals_Status_CantBegin".Translate();
+                reason = firstFail ?? "RitualControl_Status_CantBegin".Translate();
                 return false;
             }
 
             Lord? lord = map == Find.CurrentMap ? def.MakeNewLord(best) : MakeLord(def, best, map);
             if (lord == null)
             {
-                reason = "AutoRituals_Status_DidntStart".Translate();
+                reason = "RitualControl_Status_DidntStart".Translate();
                 return false;
             }
             Find.PsychicRitualManager.RegisterCooldown(def);
-            AutoRitualsGame.Current?.Notify_Started(map, config);
+            RitualControlGame.Current?.Notify_Started(map, config);
             reason = "";
             return true;
         }
@@ -146,7 +146,7 @@ namespace AutoRituals
                 if (comp == null || !building.Spawned) continue;
                 if (comp.GetPsychicRitual() != null)
                 {
-                    firstFail ??= "AutoRituals_Status_RitualRunning".Translate();
+                    firstFail ??= "RitualControl_Status_RitualRunning".Translate();
                     continue;
                 }
                 if (!def.IsValidTarget(new TargetInfo(building), out AnyEnum invalid))
@@ -190,16 +190,16 @@ namespace AutoRituals
             if (targetRole != null)
             {
                 Pawn? target = config.target;
-                if (target == null) return "AutoRituals_Status_NoTarget".Translate();
-                if (!target.Spawned || target.Map != map) return "AutoRituals_Status_TargetAway".Translate(target.Named("PAWN"));
-                if (!assignments.TryAssign(target, targetRole, out PsychicRitualRoleDef.Reason why)) return Readable(why) ?? "AutoRituals_Status_CantBegin".Translate();
+                if (target == null) return "RitualControl_Status_NoTarget".Translate();
+                if (!target.Spawned || target.Map != map) return "RitualControl_Status_TargetAway".Translate(target.Named("PAWN"));
+                if (!assignments.TryAssign(target, targetRole, out PsychicRitualRoleDef.Reason why)) return Readable(why) ?? "RitualControl_Status_CantBegin".Translate();
             }
 
             PsychicRitualRoleDef invokerRole = def.InvokerRole;
             pawns.Clear();
             if (config.invoker != null)
             {
-                if (!config.invoker.Spawned || config.invoker.Map != map) return "AutoRituals_Status_InvokerAway".Translate(config.invoker.Named("PAWN"));
+                if (!config.invoker.Spawned || config.invoker.Map != map) return "RitualControl_Status_InvokerAway".Translate(config.invoker.Named("PAWN"));
                 pawns.Add(config.invoker);
             }
             else
@@ -220,7 +220,7 @@ namespace AutoRituals
                 }
                 firstFail ??= why;
             }
-            if (!found) return firstFail ?? "AutoRituals_Status_NoInvoker".Translate();
+            if (!found) return firstFail ?? "RitualControl_Status_NoInvoker".Translate();
 
             PsychicRitualRoleDef? chanterRole = def.ChanterRole;
             if (chanterRole != null)

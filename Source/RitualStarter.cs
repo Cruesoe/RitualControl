@@ -6,7 +6,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace AutoRituals
+namespace RitualControl
 {
     // Starts a ritual through its own begin-ritual dialog, without showing it, so every mod's dialog logic still applies
     public static class RitualStarter
@@ -40,8 +40,8 @@ namespace AutoRituals
             }
             catch (Exception ex)
             {
-                Log.ErrorOnce("[Auto Rituals] Couldn't start " + entry.label + ": " + ex, entry.id ^ 0x2A1F);
-                reason = "AutoRituals_Status_Error".Translate();
+                Log.ErrorOnce("[Ritual Control] Couldn't start " + entry.label + ": " + ex, entry.id ^ 0x2A1F);
+                reason = "RitualControl_Status_Error".Translate();
                 return false;
             }
             finally
@@ -64,16 +64,16 @@ namespace AutoRituals
                 if (!reportedMissing)
                 {
                     reportedMissing = true;
-                    Log.Error("[Auto Rituals] The game's begin-ritual dialog has changed; rituals can't be started automatically.");
+                    Log.Error("[Ritual Control] The game's begin-ritual dialog has changed; rituals can't be started automatically.");
                 }
-                reason = "AutoRituals_Status_Error".Translate();
+                reason = "RitualControl_Status_Error".Translate();
                 return false;
             }
             if (!forced)
             {
                 if (config.waitOutPenalty && ritual.RepeatPenaltyActive)
                 {
-                    reason = "AutoRituals_Status_Penalty".Translate(ritual.RepeatPenaltyTimeLeft);
+                    reason = "RitualControl_Status_Penalty".Translate(ritual.RepeatPenaltyTimeLeft);
                     return false;
                 }
                 string? colony = Scheduler.ColonyBlock(config, map);
@@ -90,14 +90,14 @@ namespace AutoRituals
             }
             if (GatheringsUtility.AnyLordJobPreventsNewRituals(map))
             {
-                reason = "AutoRituals_Status_Gathering".Translate();
+                reason = "RitualControl_Status_Gathering".Translate();
                 return false;
             }
 
             string? none = entry.kind == StartKind.Ability ? Organizers(entry, config, map) : Spots(entry, config, map);
             if (candidates.Count == 0)
             {
-                reason = none ?? "AutoRituals_Status_NoSpot".Translate();
+                reason = none ?? "RitualControl_Status_NoSpot".Translate();
                 return false;
             }
 
@@ -124,12 +124,12 @@ namespace AutoRituals
                 }
                 if (!(ritual.GetRitualBeginWindow(candidate.target, candidate.obligation, confirm, candidate.organizer) is Dialog_BeginRitual dialog))
                 {
-                    firstFail ??= "AutoRituals_Status_OwnWindow".Translate();
+                    firstFail ??= "RitualControl_Status_OwnWindow".Translate();
                     continue;
                 }
                 if (!(AssignmentsField.GetValue(dialog) is RitualRoleAssignments assignments))
                 {
-                    firstFail ??= "AutoRituals_Status_CantBegin".Translate();
+                    firstFail ??= "RitualControl_Status_CantBegin".Translate();
                     continue;
                 }
                 why = Arrange(assignments, config, candidate.target, ritual);
@@ -140,13 +140,13 @@ namespace AutoRituals
                 }
                 if (!dialog.CanBegin)
                 {
-                    firstFail ??= FirstIssue(dialog) ?? "AutoRituals_Status_CantBegin".Translate();
+                    firstFail ??= FirstIssue(dialog) ?? "RitualControl_Status_CantBegin".Translate();
                     continue;
                 }
                 float quality = Quality(ritual, candidate.target, candidate.obligation, assignments);
                 if (!forced && quality < config.minQuality)
                 {
-                    firstFail ??= "AutoRituals_Status_LowQuality".Translate(quality.ToStringPercent(), config.minQuality.ToStringPercent());
+                    firstFail ??= "RitualControl_Status_LowQuality".Translate(quality.ToStringPercent(), config.minQuality.ToStringPercent());
                     continue;
                 }
                 if (quality > bestQuality)
@@ -157,7 +157,7 @@ namespace AutoRituals
             }
             if (best == null)
             {
-                reason = firstFail ?? "AutoRituals_Status_CantBegin".Translate();
+                reason = firstFail ?? "RitualControl_Status_CantBegin".Translate();
                 return false;
             }
 
@@ -165,10 +165,10 @@ namespace AutoRituals
             StartMethod.Invoke(best, null);
             if (RitualUtility.GetActiveRitualsForPrecept(ritual).Count() <= before)
             {
-                reason = "AutoRituals_Status_DidntStart".Translate();
+                reason = "RitualControl_Status_DidntStart".Translate();
                 return false;
             }
-            AutoRitualsGame.Current?.Notify_Started(map, config);
+            RitualControlGame.Current?.Notify_Started(map, config);
             reason = "";
             return true;
         }
@@ -189,7 +189,7 @@ namespace AutoRituals
             }
             else
             {
-                return "AutoRituals_Status_NotDue".Translate();
+                return "RitualControl_Status_NotDue".Translate();
             }
             Thing? pinned = config.pinned;
             if (pinned != null && pinned.Spawned && pinned.Map == map)
@@ -264,7 +264,7 @@ namespace AutoRituals
                 AcceptanceReport canCast = ability.CanCast;
                 if (!canCast.Accepted)
                 {
-                    firstFail ??= canCast.Reason.NullOrEmpty() ? "AutoRituals_Status_AbilityNotReady".Translate(pawn.Named("PAWN")).ToString() : canCast.Reason;
+                    firstFail ??= canCast.Reason.NullOrEmpty() ? "RitualControl_Status_AbilityNotReady".Translate(pawn.Named("PAWN")).ToString() : canCast.Reason;
                     continue;
                 }
                 string? why = PawnRules.WhyNot(pawn, config, TargetInfo.Invalid, ritual.ignoreExtremeTemperatures);
@@ -282,7 +282,7 @@ namespace AutoRituals
                 if (!target.IsValid) continue;
                 candidates.Add(new Candidate { target = target, organizer = pawn, ability = ability });
             }
-            return firstFail ?? "AutoRituals_Status_NoOrganizer".Translate();
+            return firstFail ?? "RitualControl_Status_NoOrganizer".Translate();
         }
 
         // Takes out pawns the rules spare, refills roles they left and trims spectators; returns why it can't go ahead

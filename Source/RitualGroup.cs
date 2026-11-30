@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 
-namespace AutoRituals
+namespace RitualControl
 {
     public class RitualGroup
     {

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RitualControl_Off>Off</RitualControl_Off>
+  <RitualControl_Locked>Can't be started automatically</RitualControl_Locked>
+  <RitualControl_NoLimit>No limit</RitualControl_NoLimit>
+  <RitualControl_NothingSelected>Your colony has no rituals yet.</RitualControl_NothingSelected>
+  <RitualControl_Failed>The rituals tab ran into a problem and was turned off for this session. It can be turned back on in UI Rethemed - Core's settings.</RitualControl_Failed>
+  <RitualControl_ListTitle>Rituals</RitualControl_ListTitle>
+  <RitualControl_OnTitle>Automatic</RitualControl_OnTitle>
+  <RitualControl_OnTip>Rituals your colonists start themselves.</RitualControl_OnTip>
+  <RitualControl_ProblemTitle>Held up</RitualControl_ProblemTitle>
+  <RitualControl_ProblemTip>Automatic rituals that were due but couldn't start. Select one to see why.</RitualControl_ProblemTip>
+  <RitualControl_SwitchTip>Turn on to have your colonists start this ritual themselves.</RitualControl_SwitchTip>
+  <RitualControl_SwitchLockedTip>Can't be started automatically</RitualControl_SwitchLockedTip>
+  <RitualControl_CautionConfirm>Started automatically, this ritual chooses who it affects by itself, and what it does to them can't be undone.\n\nTurn it on anyway?</RitualControl_CautionConfirm>
+
+  <RitualControl_Locked_Never>This ritual needs a decision only you can make, such as who is accused, executed or born, or whether to launch, so it's never started automatically.</RitualControl_Locked_Never>
+  <RitualControl_Locked_RoleChange>This ritual gives someone a role, and which role is your choice, so it's never started automatically.</RitualControl_Locked_RoleChange>
+  <RitualControl_Locked_Unsupported>This ritual is started in a way Ritual Control can't do for you.</RitualControl_Locked_Unsupported>
+
+  <RitualControl_Schedule>When</RitualControl_Schedule>
+  <RitualControl_Mode_AtHour>At a set hour</RitualControl_Mode_AtHour>
+  <RitualControl_Mode_Between>Between hours</RitualControl_Mode_Between>
+  <RitualControl_Mode_WhenDue>Whenever possible</RitualControl_Mode_WhenDue>
+  <RitualControl_ModeTip>At a set hour: starts at that hour each day, or up to a few hours late if something holds it up.\nBetween hours: starts once a day, at the first chance in that window.\nWhenever possible: starts as soon as nothing holds it up.</RitualControl_ModeTip>
+  <RitualControl_AtHour>Start at</RitualControl_AtHour>
+  <RitualControl_AtHourTip>The hour of the day, on the map's own clock, when the ritual starts.</RitualControl_AtHourTip>
+  <RitualControl_LateHours>Up to this many hours late</RitualControl_LateHours>
+  <RitualControl_LateHoursTip>If something holds the ritual up at its hour, it's tried again each hour for this many hours, then left until the next day.</RitualControl_LateHoursTip>
+  <RitualControl_From>From</RitualControl_From>
+  <RitualControl_FromTip>The first hour of the window, on the map's own clock.</RitualControl_FromTip>
+  <RitualControl_To>Until</RitualControl_To>
+  <RitualControl_ToTip>The hour the window ends. A window may run past midnight. Equal hours mean all day.</RitualControl_ToTip>
+  <RitualControl_WhenDueNote>Checked at the start of every hour.</RitualControl_WhenDueNote>
+  <RitualControl_MinDays>Days between automatic starts</RitualControl_MinDays>
+  <RitualControl_MinDaysTip>The fewest days between two automatic starts of this ritual. 0 lets it run as often as its schedule allows.</RitualControl_MinDaysTip>
+  <RitualControl_WaitPenalty>Wait until it's no longer "performed recently"</RitualControl_WaitPenalty>
+  <RitualControl_WaitPenaltyTip>A ritual held again within 20 days loses quality. When ticked, it's only started automatically once that penalty is gone.</RitualControl_WaitPenaltyTip>
+
+  <RitualControl_Conditions>Only if</RitualControl_Conditions>
+  <RitualControl_MinColonists>At least this many colonists on the map</RitualControl_MinColonists>
+  <RitualControl_MinColonistsTip>Free colonists on the map, whether or not they can take part.</RitualControl_MinColonistsTip>
+  <RitualControl_MinMood>Average mood at least</RitualControl_MinMood>
+  <RitualControl_MinMoodTip>The average mood of the free colonists on the map.</RitualControl_MinMoodTip>
+  <RitualControl_MinQuality>Expected quality at least</RitualControl_MinQuality>
+  <RitualControl_MinQualityTip>The lowest quality the begin-ritual window would predict with the colonists who'd take part.</RitualControl_MinQualityTip>
+
+  <RitualControl_People>Who takes part</RitualControl_People>
+  <RitualControl_MaxSpectators>Most spectators</RitualControl_MaxSpectators>
+  <RitualControl_MaxSpectatorsTip>Spectators beyond this stay at work. The ritual's own believers are kept first, then the happiest.</RitualControl_MaxSpectatorsTip>
+  <RitualControl_Sleeping>Wake sleeping colonists</RitualControl_Sleeping>
+  <RitualControl_SleepingTip>When ticked, colonists asleep are woken to take part. Otherwise they're left to sleep.</RitualControl_SleepingTip>
+  <RitualControl_Areas>Keep to allowed areas</RitualControl_Areas>
+  <RitualControl_AreasTip>Colonists whose allowed area doesn't include the ritual's spot are left out.</RitualControl_AreasTip>
+  <RitualControl_Slaves>Include slaves</RitualControl_Slaves>
+  <RitualControl_SlavesTip>When unticked, slaves stay at work.</RitualControl_SlavesTip>
+
+  <RitualControl_Spot>Where</RitualControl_Spot>
+  <RitualControl_SpotAny>The best spot available</RitualControl_SpotAny>
+  <RitualControl_SpotPinned>Prefers {0} ({1})</RitualControl_SpotPinned>
+  <RitualControl_SpotPin>Prefer a spot...</RitualControl_SpotPin>
+  <RitualControl_SpotPinTip>Choose a spot on this map to try first. If it can't be used, the best other spot is used.</RitualControl_SpotPinTip>
+  <RitualControl_SpotClear>Any spot</RitualControl_SpotClear>
+  <RitualControl_SpotNone>No spot on this map can hold this ritual right now</RitualControl_SpotNone>
+  <RitualControl_SpotAbility>Held wherever the colonist leading it chooses.</RitualControl_SpotAbility>
+
+  <RitualControl_StartNow>Start now</RitualControl_StartNow>
+  <RitualControl_StartNowTip>Start this ritual on the current map now, with the colonists these settings allow. The schedule, the conditions and the expected quality are ignored.</RitualControl_StartNowTip>
+  <RitualControl_StartNowNoMap>Open one of your colony's maps to start a ritual there.</RitualControl_StartNowNoMap>
+  <RitualControl_StartedNow>Started by hand</RitualControl_StartedNow>
+
+  <RitualControl_AnytimeNote>Can be held at any time.</RitualControl_AnytimeNote>
+  <RitualControl_DueNote>Held only when it's due, such as a funeral after a death or a date ritual on its day.</RitualControl_DueNote>
+  <RitualControl_AbilityNote>Led by a colonist with the ability to start it. The best speaker free at the time leads it.</RitualControl_AbilityNote>
+  <RitualControl_CautionNote>Started automatically, this ritual chooses who it affects by itself. Check its roles in the begin-ritual window before turning it on.</RitualControl_CautionNote>
+  <RitualControl_LastStatus>Last check: {0}</RitualControl_LastStatus>
+
+  <RitualControl_PsychicGroup>Psychic rituals</RitualControl_PsychicGroup>
+  <RitualControl_PsychicHeading>Psychic ritual</RitualControl_PsychicHeading>
+  <RitualControl_PsychicNote>Held at one of your psychic ritual spots. Its cooldown and offering apply as usual.</RitualControl_PsychicNote>
+  <RitualControl_CautionPsychicNote>Started automatically, this ritual takes effect without you choosing the moment. Read its description before turning it on.</RitualControl_CautionPsychicNote>
+  <RitualControl_CautionPsychicConfirm>Started automatically, this ritual takes effect without you choosing the moment, and its effects can't be undone.\n\nTurn it on anyway?</RitualControl_CautionPsychicConfirm>
+  <RitualControl_PawnNone>No one on this map can take this role</RitualControl_PawnNone>
+  <RitualControl_InvokerAny>Invoker: the most psychically sensitive</RitualControl_InvokerAny>
+  <RitualControl_InvokerChosen>Invoker: {PAWN_labelShort}</RitualControl_InvokerChosen>
+  <RitualControl_InvokerPick>Choose invoker...</RitualControl_InvokerPick>
+  <RitualControl_InvokerPickTip>Choose a colonist on this map to lead the ritual. Otherwise the most psychically sensitive colonist free at the time leads it.</RitualControl_InvokerPickTip>
+  <RitualControl_InvokerClear>Any invoker</RitualControl_InvokerClear>
+  <RitualControl_TargetNone>Target: none chosen</RitualControl_TargetNone>
+  <RitualControl_TargetChosen>Target: {PAWN_labelShort}</RitualControl_TargetChosen>
+  <RitualControl_TargetPick>Choose target...</RitualControl_TargetPick>
+  <RitualControl_TargetPickTip>Choose who this ritual is performed on. It never starts until a target is chosen.</RitualControl_TargetPickTip>
+  <RitualControl_TargetClear>Clear target</RitualControl_TargetClear>
+  <RitualControl_MaxChanters>Most chanters</RitualControl_MaxChanters>
+  <RitualControl_MaxChantersTip>Chanters add power to the ritual. The most psychically sensitive free colonists chant, up to this many; the rest stay at work.</RitualControl_MaxChantersTip>
+
+  <RitualControl_Summary_AtHour>At {0}</RitualControl_Summary_AtHour>
+  <RitualControl_Summary_AtHourLate>At {0}, up to {1} h late</RitualControl_Summary_AtHourLate>
+  <RitualControl_Summary_Between>Once a day between {0} and {1}</RitualControl_Summary_Between>
+  <RitualControl_Summary_WhenDue>Whenever possible</RitualControl_Summary_WhenDue>
+
+  <RitualControl_Status_Started>Started on {0}</RitualControl_Status_Started>
+  <RitualControl_Status_AnotherStarted>Another ritual just started on this map</RitualControl_Status_AnotherStarted>
+  <RitualControl_Status_Days>Next automatic start allowed in {0}</RitualControl_Status_Days>
+  <RitualControl_Status_Waiting>Waiting for {0}</RitualControl_Status_Waiting>
+  <RitualControl_Status_Done>Already held today</RitualControl_Status_Done>
+  <RitualControl_Status_Gap>Another ritual ran recently; next start in {0}</RitualControl_Status_Gap>
+  <RitualControl_Status_RitualRunning>Another ritual is under way</RitualControl_Status_RitualRunning>
+  <RitualControl_Status_Gathering>A gathering is under way</RitualControl_Status_Gathering>
+  <RitualControl_Status_Danger>Waiting for the colony to be safe</RitualControl_Status_Danger>
+  <RitualControl_Status_Fire>Waiting for fires in the home area to be put out</RitualControl_Status_Fire>
+  <RitualControl_Status_Patient>Waiting for urgent patients to be tended</RitualControl_Status_Patient>
+  <RitualControl_Status_FewColonists>Fewer than {0} colonists on the map</RitualControl_Status_FewColonists>
+  <RitualControl_Status_LowMood>Average mood below {0}</RitualControl_Status_LowMood>
+  <RitualControl_Status_Penalty>Performed recently; waiting {0}</RitualControl_Status_Penalty>
+  <RitualControl_Status_NotDue>Not due</RitualControl_Status_NotDue>
+  <RitualControl_Status_NoSpot>No spot on the map can hold it</RitualControl_Status_NoSpot>
+  <RitualControl_Status_NoOrganizer>No colonist can lead it right now</RitualControl_Status_NoOrganizer>
+  <RitualControl_Status_AbilityNotReady>{PAWN_labelShort} can't use the ability yet</RitualControl_Status_AbilityNotReady>
+  <RitualControl_Status_OwnWindow>This ritual opens its own window, which Ritual Control can't fill in</RitualControl_Status_OwnWindow>
+  <RitualControl_Status_CantBegin>The ritual can't begin</RitualControl_Status_CantBegin>
+  <RitualControl_Status_LowQuality>Expected quality {0}, below {1}</RitualControl_Status_LowQuality>
+  <RitualControl_Status_DidntStart>The ritual didn't start</RitualControl_Status_DidntStart>
+  <RitualControl_Status_ViewMap>Only starts while its map is the one on screen</RitualControl_Status_ViewMap>
+  <RitualControl_Status_NoTarget>No target chosen</RitualControl_Status_NoTarget>
+  <RitualControl_Status_TargetAway>{PAWN_labelShort}, the target, isn't on this map</RitualControl_Status_TargetAway>
+  <RitualControl_Status_InvokerAway>{PAWN_labelShort}, the invoker, isn't on this map</RitualControl_Status_InvokerAway>
+  <RitualControl_Status_NoInvoker>No colonist can invoke it right now</RitualControl_Status_NoInvoker>
+  <RitualControl_Status_Error>Something went wrong; see the log</RitualControl_Status_Error>
+
+  <RitualControl_Pawn_Drafted>{PAWN_labelShort} is drafted</RitualControl_Pawn_Drafted>
+  <RitualControl_Pawn_Mental>{PAWN_labelShort} is having a mental break</RitualControl_Pawn_Mental>
+  <RitualControl_Pawn_Downed>{PAWN_labelShort} is downed</RitualControl_Pawn_Downed>
+  <RitualControl_Pawn_Asleep>{PAWN_labelShort} is asleep</RitualControl_Pawn_Asleep>
+  <RitualControl_Pawn_Slave>{PAWN_labelShort} is a slave</RitualControl_Pawn_Slave>
+  <RitualControl_Pawn_Resting>{PAWN_labelShort} needs medical rest</RitualControl_Pawn_Resting>
+  <RitualControl_Pawn_Busy>{PAWN_labelShort} is busy with urgent work</RitualControl_Pawn_Busy>
+  <RitualControl_Pawn_Area>The spot is outside {PAWN_labelShort}'s allowed area</RitualControl_Pawn_Area>
+  <RitualControl_Pawn_Temperature>The spot is too hot or cold for {PAWN_labelShort}</RitualControl_Pawn_Temperature>
+
+  <RitualControl_Settings_TabName>Rituals</RitualControl_Settings_TabName>
+  <RitualControl_Settings_Window>Window</RitualControl_Settings_Window>
+  <RitualControl_Settings_Wait>Wait before starting</RitualControl_Settings_Wait>
+  <RitualControl_Settings_Spare>Never take from</RitualControl_Settings_Spare>
+  <RitualControl_Settings_Safety>Until the map is safe</RitualControl_Settings_Safety>
+  <RitualControl_Settings_SafetyTip>No ritual starts automatically while there's any danger on the map, such as raiders or manhunters.</RitualControl_Settings_SafetyTip>
+  <RitualControl_Settings_Fires>Until fires in the home area are out</RitualControl_Settings_Fires>
+  <RitualControl_Settings_FiresTip>No ritual starts automatically while anything in the home area is burning.</RitualControl_Settings_FiresTip>
+  <RitualControl_Settings_Patients>Until urgent patients are tended</RitualControl_Settings_Patients>
+  <RitualControl_Settings_PatientsTip>No ritual starts automatically while a colonist or prisoner needs urgent tending, such as for bleeding.</RitualControl_Settings_PatientsTip>
+  <RitualControl_Settings_Gap>Hours between automatic rituals on a map</RitualControl_Settings_Gap>
+  <RitualControl_Settings_GapTip>After a ritual starts automatically, no other starts automatically on the same map for this long.</RitualControl_Settings_GapTip>
+  <RitualControl_Settings_HoursValue>{0} h</RitualControl_Settings_HoursValue>
+  <RitualControl_Settings_Doctors>Doctors at work</RitualControl_Settings_Doctors>
+  <RitualControl_Settings_DoctorsTip>Colonists tending, rescuing or doing other doctor work aren't called away to a ritual.</RitualControl_Settings_DoctorsTip>
+  <RitualControl_Settings_Firefighters>Firefighters at work</RitualControl_Settings_Firefighters>
+  <RitualControl_Settings_FirefightersTip>Colonists putting out fires aren't called away to a ritual.</RitualControl_Settings_FirefightersTip>
+  <RitualControl_Settings_Reset>Reset</RitualControl_Settings_Reset>
+  <RitualControl_Settings_ResetTip>Put these settings back as they were.</RitualControl_Settings_ResetTip>
+  <RitualControl_Settings_ResetNothing>Nothing has been changed.</RitualControl_Settings_ResetNothing>
+  <RitualControl_Settings_ResetWindow>Reset size</RitualControl_Settings_ResetWindow>
+  <RitualControl_Settings_ResetWindowTip>Put the window size back as it was.</RitualControl_Settings_ResetWindowTip>
+  <RitualControl_Settings_AllOn>As usual</RitualControl_Settings_AllOn>
+  <RitualControl_Settings_Changed>Changed</RitualControl_Settings_Changed>
+</LanguageData>

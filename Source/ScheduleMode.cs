@@ -1,4 +1,4 @@
-namespace AutoRituals
+namespace RitualControl
 {
     public enum ScheduleMode
     {

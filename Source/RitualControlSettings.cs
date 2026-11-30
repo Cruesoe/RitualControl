@@ -1,9 +1,9 @@
 using UIRethemed.Core;
 using Verse;
 
-namespace AutoRituals
+namespace RitualControl
 {
-    public class AutoRitualsSettings : ModSettings
+    public class RitualControlSettings : ModSettings
     {
         public const int UsualGapHours = 6;
 

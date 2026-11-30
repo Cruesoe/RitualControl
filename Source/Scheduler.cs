@@ -4,7 +4,7 @@ using UnityEngine;
 using Verse;
 using Verse.AI.Group;
 
-namespace AutoRituals
+namespace RitualControl
 {
     // Runs once at the start of each in-game hour on each player home map
     public static class Scheduler
@@ -12,7 +12,7 @@ namespace AutoRituals
         private const int TicksPerHour = GenDate.TicksPerHour;
         private const int TicksPerDay = GenDate.TicksPerDay;
 
-        public static void RunHour(Map map, AutoRitualsGame game)
+        public static void RunHour(Map map, RitualControlGame game)
         {
             List<RitualEntry> all = game.catalog.all;
             string? mapBlock = null;
@@ -38,8 +38,8 @@ namespace AutoRituals
                 }
                 if (RitualStarter.TryStart(entry, config, map, false, out string reason))
                 {
-                    config.SetStatus("AutoRituals_Status_Started".Translate(map.Parent.LabelCap), false);
-                    mapBlock = "AutoRituals_Status_AnotherStarted".Translate();
+                    config.SetStatus("RitualControl_Status_Started".Translate(map.Parent.LabelCap), false);
+                    mapBlock = "RitualControl_Status_AnotherStarted".Translate();
                 }
                 else
                 {
@@ -54,7 +54,7 @@ namespace AutoRituals
             int now = Find.TickManager.TicksGame;
             if (config.minDays > 0 && config.lastStartTick >= 0 && now - config.lastStartTick < config.minDays * TicksPerDay)
             {
-                waiting = "AutoRituals_Status_Days".Translate((config.lastStartTick + config.minDays * TicksPerDay - now).ToStringTicksToPeriod());
+                waiting = "RitualControl_Status_Days".Translate((config.lastStartTick + config.minDays * TicksPerDay - now).ToStringTicksToPeriod());
                 return false;
             }
             int from;
@@ -77,12 +77,12 @@ namespace AutoRituals
             int into = (GenLocalDate.DayTick(map) - from * TicksPerHour + TicksPerDay) % TicksPerDay;
             if (into >= hours * TicksPerHour)
             {
-                waiting = "AutoRituals_Status_Waiting".Translate(Hour(from));
+                waiting = "RitualControl_Status_Waiting".Translate(Hour(from));
                 return false;
             }
             if (config.lastStartTick >= 0 && now - config.lastStartTick <= into)
             {
-                waiting = "AutoRituals_Status_Done".Translate();
+                waiting = "RitualControl_Status_Done".Translate();
                 return false;
             }
             waiting = "";
@@ -90,20 +90,20 @@ namespace AutoRituals
         }
 
         // Why nothing should start on this map now, or null
-        public static string? MapBlock(Map map, AutoRitualsGame game)
+        public static string? MapBlock(Map map, RitualControlGame game)
         {
-            AutoRitualsSettings settings = AutoRitualsMod.Settings;
+            RitualControlSettings settings = RitualControlMod.Settings;
             int last = game.LastStartOn(map);
             int now = Find.TickManager.TicksGame;
             if (last >= 0 && now - last < settings.gapHours * TicksPerHour)
             {
-                return "AutoRituals_Status_Gap".Translate((last + settings.gapHours * TicksPerHour - now).ToStringTicksToPeriod());
+                return "RitualControl_Status_Gap".Translate((last + settings.gapHours * TicksPerHour - now).ToStringTicksToPeriod());
             }
-            if (Find.IdeoManager.GetActiveRituals(map).Count > 0 || PsychicRitualRunning(map)) return "AutoRituals_Status_RitualRunning".Translate();
-            if (GatheringsUtility.AnyLordJobPreventsNewRituals(map)) return "AutoRituals_Status_Gathering".Translate();
-            if (settings.waitForSafety && map.dangerWatcher.DangerRating != StoryDanger.None) return "AutoRituals_Status_Danger".Translate();
-            if (settings.waitForFires && FireInHome(map)) return "AutoRituals_Status_Fire".Translate();
-            if (settings.waitForPatients && UrgentPatient(map)) return "AutoRituals_Status_Patient".Translate();
+            if (Find.IdeoManager.GetActiveRituals(map).Count > 0 || PsychicRitualRunning(map)) return "RitualControl_Status_RitualRunning".Translate();
+            if (GatheringsUtility.AnyLordJobPreventsNewRituals(map)) return "RitualControl_Status_Gathering".Translate();
+            if (settings.waitForSafety && map.dangerWatcher.DangerRating != StoryDanger.None) return "RitualControl_Status_Danger".Translate();
+            if (settings.waitForFires && FireInHome(map)) return "RitualControl_Status_Fire".Translate();
+            if (settings.waitForPatients && UrgentPatient(map)) return "RitualControl_Status_Patient".Translate();
             return null;
         }
 
@@ -142,7 +142,7 @@ namespace AutoRituals
         public static string? ColonyBlock(RitualConfig config, Map map)
         {
             List<Pawn> colonists = map.mapPawns.FreeColonistsSpawned;
-            if (colonists.Count < config.minColonists) return "AutoRituals_Status_FewColonists".Translate(config.minColonists);
+            if (colonists.Count < config.minColonists) return "RitualControl_Status_FewColonists".Translate(config.minColonists);
             if (config.minMood > 0f)
             {
                 float total = 0f;
@@ -154,7 +154,7 @@ namespace AutoRituals
                     total += mood.CurLevel;
                     count++;
                 }
-                if (count > 0 && total / count < config.minMood) return "AutoRituals_Status_LowMood".Translate(config.minMood.ToStringPercent());
+                if (count > 0 && total / count < config.minMood) return "RitualControl_Status_LowMood".Translate(config.minMood.ToStringPercent());
             }
             return null;
         }

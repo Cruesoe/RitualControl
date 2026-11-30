@@ -2,13 +2,13 @@ using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
-namespace AutoRituals
+namespace RitualControl
 {
-    public class AutoRitualsGame : GameComponent
+    public class RitualControlGame : GameComponent
     {
         private const int CheckInterval = 250;
 
-        public static AutoRitualsGame? Current => Verse.Current.Game?.GetComponent<AutoRitualsGame>();
+        public static RitualControlGame? Current => Verse.Current.Game?.GetComponent<RitualControlGame>();
         // Bumped whenever something the tab shows changes
         public static int Version { get; private set; }
 
@@ -27,7 +27,7 @@ namespace AutoRituals
         private List<int>? mapKeys;
         private List<int>? mapValues;
 
-        public AutoRitualsGame(Game game)
+        public RitualControlGame(Game game)
         {
             Changed();
         }

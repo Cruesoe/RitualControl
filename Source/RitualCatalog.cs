@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
-namespace AutoRituals
+namespace RitualControl
 {
-    // Game lifetime: owned by AutoRitualsGame, rebuilt when the player's ideoligions, their rituals or the known psychic rituals change
+    // Game lifetime: owned by RitualControlGame, rebuilt when the player's ideoligions, their rituals or the known psychic rituals change
     public class RitualCatalog
     {
         // Session lifetime: ritual precept def to the ability that starts it
@@ -106,12 +106,12 @@ namespace AutoRituals
             foreach (PsychicRitualDef def in DefDatabase<PsychicRitualDef>.AllDefsListForReading)
             {
                 if (!ShowsPsychic(def)) continue;
-                psychicGroup ??= new RitualGroup("AutoRituals_PsychicGroup".Translate(), def.uiIcon);
+                psychicGroup ??= new RitualGroup("RitualControl_PsychicGroup".Translate(), def.uiIcon);
                 psychicGroup.entries.Add(new RitualEntry((PsychicRitualDef_InvocationCircle)def));
             }
             if (psychicGroup != null) Add(psychicGroup);
             Version++;
-            AutoRitualsGame.Changed();
+            RitualControlGame.Changed();
         }
 
         private void Add(RitualGroup group)
