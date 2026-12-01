@@ -8,13 +8,6 @@
     <li>1.6</li>
     <li>1.7</li>
   </supportedVersions>
-  <modDependencies>
-    <li>
-      <packageId>LazyFridayStudio.UIRethemed.Core</packageId>
-      <displayName>[LFS] UI Rethemed - Core</displayName>
-      <steamWorkshopUrl>steam://url/CommunityFilePage/3832843406</steamWorkshopUrl>
-    </li>
-  </modDependencies>
   <loadAfter>
     <li>LazyFridayStudio.UIRethemed.Core</li>
     <li>asunib.TheseAreOurPeople</li>
@@ -27,5 +20,5 @@ Rituals start through the game's own begin-ritual window, so roles are filled as
 
 Speeches started by an ability (leader and throne speeches) are led by the best free speaker. With Anomaly, psychic rituals you have researched are listed too: choose the invoker or let the most psychically sensitive colonist lead, set how many chant, and choose the target for rituals performed on someone. Supports These Are Our People's rituals.
 
-Needs UI Rethemed - Core. Safe to add to or remove from an existing save.</description>
+With UI Rethemed - Core, the tab takes on its look. Safe to add to or remove from an existing save.</description>
 </ModMetaData>

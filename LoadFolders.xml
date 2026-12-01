@@ -5,11 +5,13 @@
     <li>Common</li>
     <li IfModActive="asunib.TheseAreOurPeople">Common/Mods/TheseAreOurPeople</li>
     <li>1.6</li>
+    <li IfModActive="LazyFridayStudio.UIRethemed.Core">1.6/Mods/UIRethemedCore</li>
   </v1.6>
   <v1.7>
     <li>/</li>
     <li>Common</li>
     <li IfModActive="asunib.TheseAreOurPeople">Common/Mods/TheseAreOurPeople</li>
     <li>1.7</li>
+    <li IfModActive="LazyFridayStudio.UIRethemed.Core">1.7/Mods/UIRethemedCore</li>
   </v1.7>
 </loadFolders>

@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "RitualControlUIRethemed/1.0.0": {
+        "runtime": {
+          "RitualControlUIRethemed.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "RitualControlUIRethemed/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

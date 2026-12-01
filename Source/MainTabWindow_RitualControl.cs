@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using RimWorld;
-using UIRethemed.Core;
 using UnityEngine;
 using Verse;
 
@@ -26,7 +25,7 @@ namespace RitualControl
         private readonly Action draw;
         private readonly Action close;
         private readonly RitualEditor editor = new RitualEditor();
-        private readonly List<SummaryStat> stats = new List<SummaryStat>();
+        private readonly List<Stat> stats = new List<Stat>();
         // Window lifetime: second line of each row, rebuilt when anything shown changes
         private readonly Dictionary<RitualEntry, string> lines = new Dictionary<RitualEntry, string>();
         private readonly Dictionary<RitualEntry, bool> lineBad = new Dictionary<RitualEntry, bool>();
@@ -43,7 +42,7 @@ namespace RitualControl
         {
             doWindowBackground = false;
             draw = DrawContents;
-            close = () => Failsafe.Later(() => Find.MainTabsRoot.EscapeCurrentTab());
+            close = () => Find.MainTabsRoot.EscapeCurrentTab();
         }
 
         protected override float Margin => 0f;
@@ -58,6 +57,8 @@ namespace RitualControl
         }
 
         private static RitualControlGame? Game => RitualControlGame.Current;
+
+        private static Skin S => Skin.Current;
 
         public override void WindowUpdate()
         {
@@ -82,7 +83,7 @@ namespace RitualControl
         public override void PostOpen()
         {
             base.PostOpen();
-            openedAt = ThemeMotion.Now;
+            openedAt = S.Now;
         }
 
         public override void PostClose()
@@ -96,35 +97,38 @@ namespace RitualControl
         public override void DoWindowContents(Rect inRect)
         {
             inner = inRect;
-            if (Failsafe.Failed(Part))
-            {
-                Rounded.WindowBackground(inRect, Corners.TopRight);
-                CoreWidgets.Empty(inRect, Texts.failed);
-                return;
-            }
+            if (S.Failed(Part)) Skin.FallBack(null);
+            Exception? cause = null;
+            bool drawn;
             try
             {
-                Failsafe.Run(Part, draw);
+                drawn = S.Run(Part, draw);
             }
-            finally
+            catch (Exception ex) when (Skin.Themed)
             {
-                Theme.CloseScrolls();
-                Theme.Reset();
+                cause = ex;
+                drawn = false;
+            }
+            if (!drawn)
+            {
+                Skin.FallBack(cause);
+                shownVersion = -1;
             }
         }
 
-        private float Age => ThemeMotion.On ? ThemeMotion.Now - openedAt : float.MaxValue;
+        private float Age => S.Animates ? S.Now - openedAt : float.MaxValue;
 
         private void DrawContents()
         {
-            Rounded.WindowBackground(inner, Corners.TopRight);
+            Skin s = S;
+            s.WindowBackground(inner);
             RitualControlGame? game = Game;
             if (game == null) return;
             Relabel(game);
             Rect rect = inner.ContractedBy(Pad);
             Rect titleBar = new Rect(rect.x, rect.y, rect.width, TitleHeight);
-            Rect room = CoreWidgets.TitleBar(titleBar, Texts.TitleTex, def.LabelCap, Age, close, RitualControlMod.Instance);
-            CoreWidgets.SummaryStrip(new Rect(room.x + 16f, Mathf.Round(titleBar.center.y - 14f), room.width - 16f, 28f), stats);
+            Rect room = s.TitleBar(titleBar, Texts.TitleTex, def.LabelCap, Age, close);
+            s.SummaryStrip(new Rect(room.x + 16f, Mathf.Round(titleBar.center.y - 14f), room.width - 16f, 28f), stats);
 
             Rect body = new Rect(rect.x, titleBar.yMax + Pad, rect.width, rect.yMax - titleBar.yMax - Pad);
             float listWidth = Mathf.Floor(body.width * ListShare);
@@ -178,20 +182,21 @@ namespace RitualControl
             if (selectedId != -1 && catalog.Find(selectedId) == null) selectedId = -1;
             if (selectedId == -1 && catalog.all.Count > 0) selectedId = catalog.all[0].id;
             stats.Clear();
-            stats.Add(new SummaryStat(Texts.OnTex, on, Theme.HighlightGreen, Texts.onTitle, Texts.onTip));
-            stats.Add(new SummaryStat(Texts.ProblemTex, bad, Theme.HighlightYellow, Texts.problemTitle, Texts.problemTip));
+            stats.Add(new Stat("check-circle", on, S.Green, Texts.onTitle, Texts.onTip));
+            stats.Add(new Stat("warning", bad, S.Warning, Texts.problemTitle, Texts.problemTip));
         }
 
         private void DrawList(Rect rect, RitualControlGame game)
         {
-            Rect panel = CoreWidgets.Panel(rect, Texts.listTitle, Texts.ListTex);
+            Skin s = S;
+            Rect panel = s.Panel(rect, Texts.listTitle, Texts.ListTex);
             RitualCatalog catalog = game.catalog;
             if (catalog.groups.Count == 0)
             {
-                CoreWidgets.Empty(panel, Texts.nothingSelected);
+                s.Empty(panel, Texts.nothingSelected);
                 return;
             }
-            Rect view = Theme.BeginScroll(panel, ref listScroll, listHeight);
+            Rect view = s.BeginScroll(panel, ref listScroll, listHeight);
             try
             {
                 float y = view.y;
@@ -201,14 +206,14 @@ namespace RitualControl
                 {
                     RitualGroup group = catalog.groups[g];
                     Rect head = new Rect(view.x, y, width, GroupHeight);
-                    float hover = CoreWidgets.GroupRow(head, group.folded);
+                    float hover = s.GroupRow(head, group.folded);
                     Rect iconRect = new Rect(head.x + 24f, head.y + 4f, GroupHeight - 8f, GroupHeight - 8f);
-                    CoreWidgets.DrawIcon(iconRect, group.ideo?.Icon ?? group.icon, group.ideo?.Color ?? group.color);
-                    Theme.LabelTruncated(new Rect(iconRect.xMax + 6f, head.y, head.width - iconRect.xMax - 12f + head.x, head.height), group.ideo?.name ?? group.name, TextAnchor.MiddleLeft, Color.Lerp(Theme.TextDim, Theme.TextBright, hover));
+                    s.DrawIcon(iconRect, group.ideo?.Icon ?? group.icon, group.ideo?.Color ?? group.color);
+                    s.LabelTruncated(new Rect(iconRect.xMax + 6f, head.y, head.width - iconRect.xMax - 12f + head.x, head.height), group.ideo?.name ?? group.name, TextAnchor.MiddleLeft, Color.Lerp(s.TextDim, s.TextBright, hover));
                     if (Widgets.ButtonInvisible(head))
                     {
                         RitualGroup clicked = group;
-                        Failsafe.Later(() => catalog.SetFolded(clicked, !clicked.folded));
+                        s.Later(() => catalog.SetFolded(clicked, !clicked.folded));
                     }
                     y = head.yMax + RowGap;
                     if (group.folded) continue;
@@ -222,40 +227,41 @@ namespace RitualControl
             }
             finally
             {
-                Theme.EndScroll();
+                s.EndScroll();
             }
         }
 
         private void Row(Rect rect, RitualEntry entry, bool odd, RitualControlGame game)
         {
+            Skin s = S;
             bool selected = entry.id == selectedId;
-            float hover = CoreWidgets.ListRow(rect, selected, odd, Theme.HighlightGreen);
+            float hover = s.ListRow(rect, selected, odd, s.Green);
             bool on = entry.locked == null && game.TryGetConfig(entry, out RitualConfig existing) && existing.enabled;
             Rect iconRect = new Rect(rect.x + 8f, rect.y + (rect.height - 28f) / 2f, 28f, 28f);
-            CoreWidgets.DrawIcon(iconRect, entry.Icon, entry.locked == null ? entry.Color : Theme.TextFaint);
+            s.DrawIcon(iconRect, entry.Icon, entry.locked == null ? entry.Color : s.TextFaint);
 
             Rect switchRect = new Rect(rect.xMax - SwitchWidth - 10f, rect.y + (rect.height - SwitchHeight) / 2f, SwitchWidth, SwitchHeight);
             float textX = iconRect.xMax + 8f;
             float textWidth = switchRect.x - 8f - textX;
-            Color nameColor = entry.locked != null ? Theme.TextFaint : selected ? Color.white : Color.Lerp(Theme.TextBright, Color.white, hover);
-            Theme.LabelTruncated(new Rect(textX, rect.y + 4f, textWidth, 22f), entry.label, TextAnchor.MiddleLeft, nameColor);
+            Color nameColor = entry.locked != null ? s.TextFaint : selected ? Color.white : Color.Lerp(s.TextBright, Color.white, hover);
+            s.LabelTruncated(new Rect(textX, rect.y + 4f, textWidth, 22f), entry.label, TextAnchor.MiddleLeft, nameColor);
             lines.TryGetValue(entry, out string? line);
             lineBad.TryGetValue(entry, out bool bad);
-            Color lineColor = bad ? Theme.TextYellow : on ? Theme.TextDim : Theme.TextFaint;
-            Theme.LabelTruncated(new Rect(textX, rect.y + 24f, textWidth, 22f), line ?? "", TextAnchor.MiddleLeft, lineColor);
+            Color lineColor = bad ? s.TextYellow : on ? s.TextDim : s.TextFaint;
+            s.LabelTruncated(new Rect(textX, rect.y + 24f, textWidth, 22f), line ?? "", TextAnchor.MiddleLeft, lineColor);
 
-            CoreWidgets.Switch(switchRect, on, Theme.HighlightGreen, entry.locked == null);
+            s.Switch(switchRect, on, s.Green, entry.locked == null);
             if (entry.locked != null)
             {
-                CoreWidgets.Tip(switchRect, Texts.switchLockedTip, entry.locked);
+                s.Tip(switchRect, Texts.switchLockedTip, entry.locked);
             }
             else
             {
-                CoreWidgets.Tip(switchRect, Texts.switchTip);
+                s.Tip(switchRect, Texts.switchTip);
                 if (Widgets.ButtonInvisible(switchRect))
                 {
                     RitualEntry clicked = entry;
-                    Failsafe.Later(() => Toggle(clicked, game));
+                    s.Later(() => Toggle(clicked, game));
                 }
             }
             if (Widgets.ButtonInvisible(rect))

@@ -1,0 +1,5 @@
+C:\Users\crues\source\repos\RimWorld\RitualControl\Source\UIRethemed\bin\Release\net472\RitualControlUIRethemed.dll
+C:\Users\crues\source\repos\RimWorld\RitualControl\Source\UIRethemed\obj\Release\net472\RitualControlUIRethemed.csproj.AssemblyReference.cache
+C:\Users\crues\source\repos\RimWorld\RitualControl\Source\UIRethemed\obj\Release\net472\RitualControlUIRethemed.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\crues\source\repos\RimWorld\RitualControl\Source\UIRethemed\obj\Release\net472\RitualControlUIRethemed.csproj.CoreCompileInputs.cache
+C:\Users\crues\source\repos\RimWorld\RitualControl\Source\UIRethemed\obj\Release\net472\RitualControlUIRethemed.dll

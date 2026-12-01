@@ -4,7 +4,6 @@
   <RitualControl_Locked>Can't be started automatically</RitualControl_Locked>
   <RitualControl_NoLimit>No limit</RitualControl_NoLimit>
   <RitualControl_NothingSelected>Your colony has no rituals yet.</RitualControl_NothingSelected>
-  <RitualControl_Failed>The rituals tab ran into a problem and was turned off for this session. It can be turned back on in UI Rethemed - Core's settings.</RitualControl_Failed>
   <RitualControl_ListTitle>Rituals</RitualControl_ListTitle>
   <RitualControl_OnTitle>Automatic</RitualControl_OnTitle>
   <RitualControl_OnTip>Rituals your colonists start themselves.</RitualControl_OnTip>
@@ -159,6 +158,10 @@
   <RitualControl_Settings_ResetTip>Put these settings back as they were.</RitualControl_Settings_ResetTip>
   <RitualControl_Settings_ResetNothing>Nothing has been changed.</RitualControl_Settings_ResetNothing>
   <RitualControl_Settings_ResetWindow>Reset size</RitualControl_Settings_ResetWindow>
+  <RitualControl_Settings_Width>Window width: {0}</RitualControl_Settings_Width>
+  <RitualControl_Settings_WidthTip>The width of the Rituals tab, as a share of its usual width.</RitualControl_Settings_WidthTip>
+  <RitualControl_Settings_Height>Window height: {0}</RitualControl_Settings_Height>
+  <RitualControl_Settings_HeightTip>The height of the Rituals tab, as a share of its usual height.</RitualControl_Settings_HeightTip>
   <RitualControl_Settings_ResetWindowTip>Put the window size back as it was.</RitualControl_Settings_ResetWindowTip>
   <RitualControl_Settings_AllOn>As usual</RitualControl_Settings_AllOn>
   <RitualControl_Settings_Changed>Changed</RitualControl_Settings_Changed>

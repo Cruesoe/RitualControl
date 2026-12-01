@@ -1,4 +1,3 @@
-using UIRethemed.Core;
 using UnityEngine;
 using Verse;
 
@@ -8,21 +7,21 @@ namespace RitualControl
     [StaticConstructorOnStartup]
     public static class Texts
     {
-        public static readonly Texture2D TitleTex = CoreWidgets.Icon("users-three");
-        public static readonly Texture2D ListTex = CoreWidgets.Icon("list");
-        public static readonly Texture2D ScheduleTex = CoreWidgets.Icon("clock");
-        public static readonly Texture2D ConditionsTex = CoreWidgets.Icon("sliders");
-        public static readonly Texture2D PeopleTex = CoreWidgets.Icon("users");
-        public static readonly Texture2D SpotTex = CoreWidgets.Icon("map-pin");
-        public static readonly Texture2D StartTex = CoreWidgets.Icon("play");
-        public static readonly Texture2D OnTex = CoreWidgets.Icon("check-circle");
-        public static readonly Texture2D ProblemTex = CoreWidgets.Icon("warning");
-        public static readonly Texture2D LockTex = CoreWidgets.Icon("lock");
-        public static readonly Texture2D SafetyTex = CoreWidgets.Icon("shield");
-        public static readonly Texture2D FireTex = CoreWidgets.Icon("fire");
-        public static readonly Texture2D PatientTex = CoreWidgets.Icon("first-aid");
-        public static readonly Texture2D GapTex = CoreWidgets.Icon("hourglass");
-        public static readonly Texture2D WindowTex = CoreWidgets.Icon("frame-corners");
+        public static Texture2D? TitleTex => Skin.Current.Icon("users-three");
+        public static Texture2D? ListTex => Skin.Current.Icon("list");
+        public static Texture2D? ScheduleTex => Skin.Current.Icon("clock");
+        public static Texture2D? ConditionsTex => Skin.Current.Icon("sliders");
+        public static Texture2D? PeopleTex => Skin.Current.Icon("users");
+        public static Texture2D? SpotTex => Skin.Current.Icon("map-pin");
+        public static Texture2D? StartTex => Skin.Current.Icon("play");
+        public static Texture2D? OnTex => Skin.Current.Icon("check-circle");
+        public static Texture2D? ProblemTex => Skin.Current.Icon("warning");
+        public static Texture2D? LockTex => Skin.Current.Icon("lock");
+        public static Texture2D? SafetyTex => Skin.Current.Icon("shield");
+        public static Texture2D? FireTex => Skin.Current.Icon("fire");
+        public static Texture2D? PatientTex => Skin.Current.Icon("first-aid");
+        public static Texture2D? GapTex => Skin.Current.Icon("hourglass");
+        public static Texture2D? WindowTex => Skin.Current.Icon("frame-corners");
 
         public static readonly string[] Hours = new string[25];
         public static readonly string[] Numbers = new string[61];
@@ -30,7 +29,7 @@ namespace RitualControl
 
         private static bool loaded;
 
-        public static string off = "", locked = "", noLimit = "", nothingSelected = "", failed = "";
+        public static string off = "", locked = "", noLimit = "", nothingSelected = "";
         public static string listTitle = "", onTitle = "", onTip = "", problemTitle = "", problemTip = "";
         public static string switchTip = "", switchLockedTip = "", cautionConfirm = "";
         public static string scheduleTitle = "", modeAtHour = "", modeBetween = "", modeWhenDue = "", modeTip = "";
@@ -56,7 +55,6 @@ namespace RitualControl
             locked = "RitualControl_Locked".Translate();
             noLimit = "RitualControl_NoLimit".Translate();
             nothingSelected = "RitualControl_NothingSelected".Translate();
-            failed = "RitualControl_Failed".Translate();
             listTitle = "RitualControl_ListTitle".Translate();
             onTitle = "RitualControl_OnTitle".Translate();
             onTip = "RitualControl_OnTip".Translate();
