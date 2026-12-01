@@ -11,7 +11,7 @@ namespace RitualControl
         public readonly Ideo? ideo;
         public readonly int key;
         public readonly string name;
-        public readonly Texture2D icon;
+        public readonly Texture2D? icon;
         public readonly Color color;
         public readonly List<RitualEntry> entries = new List<RitualEntry>();
         public bool folded;
@@ -21,7 +21,6 @@ namespace RitualControl
             this.ideo = ideo;
             key = ideo.id;
             name = ideo.name;
-            icon = ideo.Icon;
             color = ideo.Color;
         }
 
