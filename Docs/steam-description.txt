@@ -1,6 +1,6 @@
 [b]Every ritual your colony can hold, in one tab: choose which ones your colonists start themselves, when, and who takes part.[/b]
 
-No more remembering to hold the festival, or a funeral that waits until you notice. It's built on [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3832843406]UI Rethemed - Core[/url] and matches the look of the UI Rethemed tabs.
+No more remembering to hold the festival, or a funeral that waits until you notice. It looks like the game's own windows, and takes on the look of the UI Rethemed tabs when [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3832843406]UI Rethemed - Core[/url] is active.
 
 [h2]Features[/h2]
 [list]
@@ -25,5 +25,6 @@ No more remembering to hold the festival, or a funeral that waits until you noti
 [/list]
 
 [h2]Compatibility[/h2]
+With [b]UI Rethemed - Core[/b], the tab and the settings page take on its look and follow the palette chosen in its settings. Not needed otherwise.
 Supports [b]These Are Our People[/b]'s rituals. Its appointment, which needs you to choose a post, is never started automatically, and its government rituals and redemption ask before being turned on.
 Safe to add to or remove from an existing save.

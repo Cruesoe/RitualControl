@@ -1,4 +1,3 @@
-using UIRethemed.Core;
 using Verse;
 
 namespace RitualControl
@@ -7,7 +6,7 @@ namespace RitualControl
     {
         public const int UsualGapHours = 6;
 
-        public readonly TabSize size = new TabSize(new FloatRange(0.7f, 1.3f), new FloatRange(0.8f, 1.2f), false, true);
+        public readonly WindowSize size = new WindowSize(new FloatRange(0.7f, 1.3f), new FloatRange(0.8f, 1.2f), false);
         public bool waitForSafety = true;
         public bool waitForFires = true;
         public bool waitForPatients = true;

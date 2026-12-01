@@ -1,132 +1,97 @@
-using System;
-using System.Collections.Generic;
-using UIRethemed.Core;
 using UnityEngine;
 using Verse;
 
 namespace RitualControl
 {
+    // The vanilla settings page; the UI Rethemed add-on draws its own
     [StaticConstructorOnStartup]
     public static class SettingsPage
     {
-        private const string WindowKey = "Window";
-        private const string WaitKey = "Wait";
-        private const string SpareKey = "Spare";
-        private const float Gap = 12f;
-
-        // Every card starts open; a player's collapse lasts for the session
-        private static readonly HashSet<string> open = new HashSet<string> { WindowKey, WaitKey, SpareKey };
-        private static readonly SettingsCards cards = new SettingsCards("RitualControl", () => open);
-        private static readonly Func<float, float, float> leftCards = LeftCards;
-        private static readonly Func<float, float, float> rightCards = RightCards;
-        private static readonly Action<Listing_Standard> windowCard = WindowCard;
-        private static readonly Action<Listing_Standard> waitCard = WaitCard;
-        private static readonly Action<Listing_Standard> spareCard = SpareCard;
-        private static readonly Func<float, string> hoursText = v => "RitualControl_Settings_HoursValue".Translate(Mathf.RoundToInt(v));
-        private static readonly Action<float> setGap = v => RitualControlMod.Settings.gapHours = Mathf.RoundToInt(v);
+        private const float Gap = 24f;
+        private static readonly Listing_Standard left = new Listing_Standard();
+        private static readonly Listing_Standard right = new Listing_Standard();
 
         // Session lifetime, from translations only
-        private static readonly string tabName = "RitualControl_Settings_TabName".Translate();
-        private static readonly string windowTitle = "RitualControl_Settings_Window".Translate();
         private static readonly string waitTitle = "RitualControl_Settings_Wait".Translate();
         private static readonly string spareTitle = "RitualControl_Settings_Spare".Translate();
+        private static readonly string windowTitle = "RitualControl_Settings_Window".Translate();
         private static readonly string safety = "RitualControl_Settings_Safety".Translate();
         private static readonly string safetyTip = "RitualControl_Settings_SafetyTip".Translate();
         private static readonly string fires = "RitualControl_Settings_Fires".Translate();
         private static readonly string firesTip = "RitualControl_Settings_FiresTip".Translate();
         private static readonly string patients = "RitualControl_Settings_Patients".Translate();
         private static readonly string patientsTip = "RitualControl_Settings_PatientsTip".Translate();
-        private static readonly string gap = "RitualControl_Settings_Gap".Translate();
         private static readonly string gapTip = "RitualControl_Settings_GapTip".Translate();
         private static readonly string doctors = "RitualControl_Settings_Doctors".Translate();
         private static readonly string doctorsTip = "RitualControl_Settings_DoctorsTip".Translate();
         private static readonly string firefighters = "RitualControl_Settings_Firefighters".Translate();
         private static readonly string firefightersTip = "RitualControl_Settings_FirefightersTip".Translate();
+        private static readonly string widthTip = "RitualControl_Settings_WidthTip".Translate();
+        private static readonly string heightTip = "RitualControl_Settings_HeightTip".Translate();
         private static readonly string reset = "RitualControl_Settings_Reset".Translate();
-        private static readonly string resetTip = "RitualControl_Settings_ResetTip".Translate();
-        private static readonly string resetNothing = "RitualControl_Settings_ResetNothing".Translate();
         private static readonly string resetWindow = "RitualControl_Settings_ResetWindow".Translate();
-        private static readonly string resetWindowTip = "RitualControl_Settings_ResetWindowTip".Translate();
-        private static readonly string allOn = "RitualControl_Settings_AllOn".Translate();
-        private static readonly string changed = "RitualControl_Settings_Changed".Translate();
 
-        private static Vector2 leftScroll;
-        private static float leftHeight;
-        private static Vector2 rightScroll;
-        private static float rightHeight;
-        private static string windowSummary = "";
-        private static bool lastFitWidth;
-        private static float lastWidth;
-        private static bool lastFitHeight;
-        private static float lastHeight;
-
-        private static RitualControlSettings Settings => RitualControlMod.Settings;
+        // Rebuilt only when the value it shows changes
+        private static string gapLabel = "";
+        private static int gapShown = -1;
+        private static string widthLabel = "";
+        private static float widthShown = -1f;
+        private static string heightLabel = "";
+        private static float heightShown = -1f;
 
         public static void Draw(Rect rect)
         {
+            RitualControlSettings settings = RitualControlMod.Settings;
+            Relabel(settings);
             float half = Mathf.Floor((rect.width - Gap) / 2f);
-            try
+            left.Begin(new Rect(rect.x, rect.y, half, rect.height));
+            Heading(left, waitTitle);
+            left.CheckboxLabeled(safety, ref settings.waitForSafety, safetyTip);
+            left.CheckboxLabeled(fires, ref settings.waitForFires, firesTip);
+            left.CheckboxLabeled(patients, ref settings.waitForPatients, patientsTip);
+            settings.gapHours = Mathf.RoundToInt(left.SliderLabeled(gapLabel, settings.gapHours, 0f, 24f, 0.6f, gapTip));
+            if (!settings.WaitsAreDefault && left.ButtonText(reset, null, 0.3f)) settings.ResetWaits();
+            left.Gap();
+            Heading(left, spareTitle);
+            left.CheckboxLabeled(doctors, ref settings.spareDoctors, doctorsTip);
+            left.CheckboxLabeled(firefighters, ref settings.spareFirefighters, firefightersTip);
+            if (!settings.SparesAreDefault && left.ButtonText(reset, null, 0.3f)) settings.ResetSpares();
+            left.End();
+
+            right.Begin(new Rect(rect.xMax - half, rect.y, half, rect.height));
+            Heading(right, windowTitle);
+            WindowSize size = settings.size;
+            size.widthScale = Mathf.Round(right.SliderLabeled(widthLabel, size.widthScale, size.widthRange.min, size.widthRange.max, 0.6f, widthTip) * 100f) / 100f;
+            size.heightScale = Mathf.Round(right.SliderLabeled(heightLabel, size.heightScale, size.heightRange.min, size.heightRange.max, 0.6f, heightTip) * 100f) / 100f;
+            if (!size.IsDefault && right.ButtonText(resetWindow, null, 0.3f)) size.Reset();
+            right.End();
+        }
+
+        private static void Heading(Listing_Standard listing, string title)
+        {
+            Text.Font = GameFont.Medium;
+            listing.Label(title);
+            Text.Font = GameFont.Small;
+            listing.GapLine();
+        }
+
+        private static void Relabel(RitualControlSettings settings)
+        {
+            if (settings.gapHours != gapShown)
             {
-                leftHeight = cards.Column(new Rect(rect.x, rect.y, half, rect.height), ref leftScroll, leftHeight, leftCards);
-                rightHeight = cards.Column(new Rect(rect.xMax - half, rect.y, half, rect.height), ref rightScroll, rightHeight, rightCards);
+                gapShown = settings.gapHours;
+                gapLabel = "RitualControl_Settings_Gap".Translate() + ": " + "RitualControl_Settings_HoursValue".Translate(gapShown);
             }
-            finally
+            if (settings.size.widthScale != widthShown)
             {
-                Theme.CloseScrolls();
-                Theme.Reset();
+                widthShown = settings.size.widthScale;
+                widthLabel = "RitualControl_Settings_Width".Translate(widthShown.ToStringPercent());
             }
-            cards.Finish();
-        }
-
-        private static float LeftCards(float y, float width)
-        {
-            y = cards.Card(y, width, WaitKey, Texts.SafetyTex, waitTitle, Settings.WaitsAreDefault ? allOn : changed, waitCard);
-            return cards.Card(y + 8f, width, SpareKey, Texts.PatientTex, spareTitle, Settings.SparesAreDefault ? allOn : changed, spareCard);
-        }
-
-        private static float RightCards(float y, float width) => cards.Card(y, width, WindowKey, Texts.WindowTex, windowTitle, WindowSummary(), windowCard);
-
-        // Rebuilt only when the size settings change
-        private static string WindowSummary()
-        {
-            TabSize size = Settings.size;
-            if (windowSummary.Length == 0 || size.fitWidth != lastFitWidth || size.widthScale != lastWidth || size.fitHeight != lastFitHeight || size.heightScale != lastHeight)
+            if (settings.size.heightScale != heightShown)
             {
-                lastFitWidth = size.fitWidth;
-                lastWidth = size.widthScale;
-                lastFitHeight = size.fitHeight;
-                lastHeight = size.heightScale;
-                windowSummary = size.Summary;
+                heightShown = settings.size.heightScale;
+                heightLabel = "RitualControl_Settings_Height".Translate(heightShown.ToStringPercent());
             }
-            return windowSummary;
-        }
-
-        private static void WaitCard(Listing_Standard listing)
-        {
-            listing.ColumnWidth -= 2f;
-            RitualControlSettings settings = Settings;
-            SettingsCards.Tick(listing, Texts.SafetyTex, Theme.TextDim, safety, ref settings.waitForSafety, safetyTip, true);
-            SettingsCards.Tick(listing, Texts.FireTex, Theme.TextDim, fires, ref settings.waitForFires, firesTip, true);
-            SettingsCards.Tick(listing, Texts.PatientTex, Theme.TextDim, patients, ref settings.waitForPatients, patientsTip, true);
-            cards.Slider(listing, gap, gapTip, settings.gapHours, 0f, 24f, 1f, hoursText, RitualControlSettings.UsualGapHours, setGap);
-            if (SettingsCards.ResetButton(listing, reset, !settings.WaitsAreDefault, resetTip, resetNothing)) settings.ResetWaits();
-        }
-
-        private static void SpareCard(Listing_Standard listing)
-        {
-            listing.ColumnWidth -= 2f;
-            RitualControlSettings settings = Settings;
-            SettingsCards.Tick(listing, Texts.PatientTex, Theme.TextDim, doctors, ref settings.spareDoctors, doctorsTip, true);
-            SettingsCards.Tick(listing, Texts.FireTex, Theme.TextDim, firefighters, ref settings.spareFirefighters, firefightersTip, true);
-            if (SettingsCards.ResetButton(listing, reset, !settings.SparesAreDefault, resetTip, resetNothing)) settings.ResetSpares();
-        }
-
-        private static void WindowCard(Listing_Standard listing)
-        {
-            listing.ColumnWidth -= 2f;
-            RitualControlSettings settings = Settings;
-            settings.size.DoSettings(listing, tabName, cards);
-            if (SettingsCards.ResetButton(listing, resetWindow, !settings.size.IsDefault, resetWindowTip, resetNothing)) settings.size.Reset();
         }
     }
 }

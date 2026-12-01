@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using RimWorld;
-using UIRethemed.Core;
 using UnityEngine;
 using Verse;
 
@@ -19,6 +18,8 @@ namespace RitualControl
 
         // Set by a control that changed a value this frame
         private static bool edited;
+
+        private static Skin S => Skin.Current;
         private Vector2 scroll;
         private float contentHeight;
         // Rebuilt when the selection or anything it shows changes
@@ -41,31 +42,31 @@ namespace RitualControl
         {
             if (entry == null || config == null)
             {
-                Rect empty = CoreWidgets.Panel(rect, Texts.listTitle, Texts.ListTex);
-                CoreWidgets.Empty(empty, Texts.nothingSelected);
+                Rect empty = S.Panel(rect, Texts.listTitle, Texts.ListTex);
+                S.Empty(empty, Texts.nothingSelected);
                 return;
             }
             Relabel(entry, config);
-            Rect panel = CoreWidgets.Panel(rect, entry.label, entry.Icon);
+            Rect panel = S.Panel(rect, entry.label, entry.Icon);
             Rect footer = new Rect(panel.x, panel.yMax - FooterHeight, panel.width, FooterHeight);
             Rect body = new Rect(panel.x, panel.y, panel.width, footer.y - panel.y - 4f);
-            Rect view = Theme.BeginScroll(body, ref scroll, contentHeight);
+            Rect view = S.BeginScroll(body, ref scroll, contentHeight);
             try
             {
                 float y = view.y + 4f;
                 float x = view.x + 8f;
                 float width = view.width - 16f;
-                if (!heading.NullOrEmpty()) Line(ref y, x, width, heading, Theme.TextDim);
-                CoreWidgets.Wrapped(ref y, x, width, note, Theme.TextDim);
+                if (!heading.NullOrEmpty()) Line(ref y, x, width, heading, S.TextDim);
+                S.Wrapped(ref y, x, width, note, S.TextDim);
                 y += 4f;
                 if (entry.locked != null)
                 {
-                    Banner(ref y, x, width, Texts.LockTex, entry.locked, Theme.TextFaint);
+                    Banner(ref y, x, width, Texts.LockTex, entry.locked, S.TextFaint);
                 }
                 else
                 {
-                    if (entry.caution) Banner(ref y, x, width, Texts.ProblemTex, entry.psychic != null ? Texts.cautionPsychicNote : Texts.cautionNote, Theme.TextYellow);
-                    if (config.enabled && !status.NullOrEmpty()) Banner(ref y, x, width, config.statusBad ? Texts.ProblemTex : Texts.OnTex, status, config.statusBad ? Theme.TextYellow : Theme.TextDim);
+                    if (entry.caution) Banner(ref y, x, width, Texts.ProblemTex, entry.psychic != null ? Texts.cautionPsychicNote : Texts.cautionNote, S.TextYellow);
+                    if (config.enabled && !status.NullOrEmpty()) Banner(ref y, x, width, config.statusBad ? Texts.ProblemTex : Texts.OnTex, status, config.statusBad ? S.TextYellow : S.TextDim);
                     Schedule(ref y, x, width, entry, config);
                     Conditions(ref y, x, width, config);
                     if (entry.psychic != null) PsychicPeople(ref y, x, width, entry.psychic, config);
@@ -81,7 +82,7 @@ namespace RitualControl
             }
             finally
             {
-                Theme.EndScroll();
+                S.EndScroll();
             }
             Footer(footer, entry, config);
         }
@@ -112,7 +113,7 @@ namespace RitualControl
 
         private void Schedule(ref float y, float x, float width, RitualEntry entry, RitualConfig config)
         {
-            CoreWidgets.Section(ref y, x, width, Texts.scheduleTitle);
+            S.Section(ref y, x, width, Texts.scheduleTitle);
             y += 2f;
             float third = Mathf.Floor((width - 8f) / 3f);
             ModeButton(new Rect(x, y, third, ButtonHeight), Texts.modeAtHour, ScheduleMode.AtHour, config);
@@ -130,7 +131,7 @@ namespace RitualControl
                     config.to = IntSlider(ref y, x, width, 4, Texts.toHour, Texts.toHourTip, config.to, 0, 23, Texts.Hours);
                     break;
                 default:
-                    CoreWidgets.Wrapped(ref y, x, width, Texts.whenDueNote, Theme.TextDim);
+                    S.Wrapped(ref y, x, width, Texts.whenDueNote, S.TextDim);
                     y += 4f;
                     break;
             }
@@ -145,7 +146,7 @@ namespace RitualControl
         private static void ModeButton(Rect rect, string label, ScheduleMode mode, RitualConfig config)
         {
             bool on = config.mode == mode;
-            if (CoreWidgets.Button(rect, label, null, Theme.HighlightGreen, true, Texts.modeTip, GameFont.Small, label, on) && !on)
+            if (S.Button(rect, label, null, S.Green, true, Texts.modeTip, label, on) && !on)
             {
                 config.mode = mode;
                 Changed(config);
@@ -154,7 +155,7 @@ namespace RitualControl
 
         private void Conditions(ref float y, float x, float width, RitualConfig config)
         {
-            CoreWidgets.Section(ref y, x, width, Texts.conditionsTitle);
+            S.Section(ref y, x, width, Texts.conditionsTitle);
             y += 2f;
             config.minColonists = IntSlider(ref y, x, width, 6, Texts.minColonists, Texts.minColonistsTip, config.minColonists, 1, 20, Texts.Numbers);
             config.minMood = PercentSlider(ref y, x, width, 7, Texts.minMood, Texts.minMoodTip, config.minMood);
@@ -164,7 +165,7 @@ namespace RitualControl
 
         private void People(ref float y, float x, float width, RitualConfig config)
         {
-            CoreWidgets.Section(ref y, x, width, Texts.peopleTitle);
+            S.Section(ref y, x, width, Texts.peopleTitle);
             y += 2f;
             int shown = config.maxSpectators == RitualConfig.NoLimit ? RitualConfig.MaxSpectatorsSetting + 1 : config.maxSpectators;
             string text = shown > RitualConfig.MaxSpectatorsSetting ? Texts.noLimit : Texts.Numbers[shown];
@@ -186,7 +187,7 @@ namespace RitualControl
 
         private void PsychicPeople(ref float y, float x, float width, PsychicRitualDef_InvocationCircle def, RitualConfig config)
         {
-            CoreWidgets.Section(ref y, x, width, Texts.peopleTitle);
+            S.Section(ref y, x, width, Texts.peopleTitle);
             y += 2f;
             Map? map = Find.CurrentMap;
             if (def.TargetRole != null)
@@ -223,13 +224,13 @@ namespace RitualControl
 
         private static void PawnPick(ref float y, float x, float width, string line, bool chosen, string pick, string pickTip, string clear, Map? map, System.Action open, System.Action reset)
         {
-            Line(ref y, x, width, line, chosen ? Theme.TextBright : Theme.TextDim);
+            Line(ref y, x, width, line, chosen ? S.TextBright : S.TextDim);
             float half = Mathf.Floor((width - 4f) / 2f);
-            if (CoreWidgets.Button(new Rect(x, y, half, ButtonHeight), pick, Texts.PeopleTex, Theme.HighlightGreen, map != null, pickTip))
+            if (S.Button(new Rect(x, y, half, ButtonHeight), pick, Texts.PeopleTex, S.Green, map != null, pickTip))
             {
-                Failsafe.Later(open);
+                S.Later(open);
             }
-            if (CoreWidgets.Button(new Rect(x + half + 4f, y, width - half - 4f, ButtonHeight), clear, null, Theme.HighlightGray, chosen))
+            if (S.Button(new Rect(x + half + 4f, y, width - half - 4f, ButtonHeight), clear, null, S.Gray, chosen))
             {
                 reset();
                 edited = true;
@@ -258,22 +259,22 @@ namespace RitualControl
 
         private void Spot(ref float y, float x, float width, RitualEntry entry, RitualConfig config)
         {
-            CoreWidgets.Section(ref y, x, width, Texts.spotTitle);
+            S.Section(ref y, x, width, Texts.spotTitle);
             y += 2f;
             if (entry.kind == StartKind.Ability)
             {
-                CoreWidgets.Wrapped(ref y, x, width, Texts.spotAbility, Theme.TextDim);
+                S.Wrapped(ref y, x, width, Texts.spotAbility, S.TextDim);
                 y += SectionGap;
                 return;
             }
-            Line(ref y, x, width, pinnedLabel, config.pinned != null ? Theme.TextBright : Theme.TextDim);
+            Line(ref y, x, width, pinnedLabel, config.pinned != null ? S.TextBright : S.TextDim);
             float half = Mathf.Floor((width - 4f) / 2f);
             Map? map = Find.CurrentMap;
-            if (CoreWidgets.Button(new Rect(x, y, half, ButtonHeight), Texts.spotPin, Texts.SpotTex, Theme.HighlightGreen, map != null, Texts.spotPinTip))
+            if (S.Button(new Rect(x, y, half, ButtonHeight), Texts.spotPin, Texts.SpotTex, S.Green, map != null, Texts.spotPinTip))
             {
-                Failsafe.Later(() => PinMenu(entry, config, map!));
+                S.Later(() => PinMenu(entry, config, map!));
             }
-            if (CoreWidgets.Button(new Rect(x + half + 4f, y, width - half - 4f, ButtonHeight), Texts.spotClear, null, Theme.HighlightGray, config.pinned != null))
+            if (S.Button(new Rect(x + half + 4f, y, width - half - 4f, ButtonHeight), Texts.spotClear, null, S.Gray, config.pinned != null))
             {
                 config.pinned = null;
                 Changed(config);
@@ -305,12 +306,12 @@ namespace RitualControl
         {
             Map? map = Find.CurrentMap;
             bool can = entry.locked == null && map != null && map.IsPlayerHome;
-            float width = CoreWidgets.ButtonWidth(Texts.startNow, true) + 16f;
+            float width = S.ButtonWidth(Texts.startNow, true) + 16f;
             Rect button = new Rect(rect.xMax - width - 8f, rect.y + (rect.height - ButtonHeight) / 2f, width, ButtonHeight);
             string tip = can ? Texts.startNowTip : entry.locked ?? Texts.startNowNoMap;
-            if (CoreWidgets.Button(button, Texts.startNow, Texts.StartTex, Theme.HighlightGreen, can, tip, GameFont.Small, Texts.startNow))
+            if (S.Button(button, Texts.startNow, Texts.StartTex, S.Green, can, tip, Texts.startNow))
             {
-                Failsafe.Later(() => StartNow(entry, config, map!));
+                S.Later(() => StartNow(entry, config, map!));
             }
         }
 
@@ -333,15 +334,16 @@ namespace RitualControl
 
         private static void Line(ref float y, float x, float width, string text, Color color)
         {
-            Theme.LabelTruncated(new Rect(x, y, width, LineHeight), text, TextAnchor.MiddleLeft, color);
+            S.LabelTruncated(new Rect(x, y, width, LineHeight), text, TextAnchor.MiddleLeft, color);
             y += LineHeight;
         }
 
-        private static void Banner(ref float y, float x, float width, Texture2D icon, string text, Color color)
+        private static void Banner(ref float y, float x, float width, Texture2D? icon, string text, Color color)
         {
             float start = y;
-            CoreWidgets.DrawIcon(new Rect(x, y + 4f, 16f, 16f), icon, color);
-            CoreWidgets.Wrapped(ref y, x + 22f, width - 22f, text, color);
+            float indent = icon == null ? 0f : 22f;
+            S.DrawIcon(new Rect(x, y + 4f, 16f, 16f), icon, color);
+            S.Wrapped(ref y, x + indent, width - indent, text, color);
             y = Mathf.Max(y, start + LineHeight) + 4f;
         }
 
@@ -353,10 +355,10 @@ namespace RitualControl
         private static int IntSliderText(ref float y, float x, float width, int id, string label, string tip, int value, int lo, int hi, string text, bool report = false)
         {
             Rect row = new Rect(x, y, width, SliderRowHeight);
-            Theme.Label(new Rect(x, y, width * 0.7f, 22f), label, TextAnchor.MiddleLeft, Theme.TextBright);
-            Theme.Label(new Rect(x + width * 0.7f, y, width * 0.3f, 22f), text, TextAnchor.MiddleRight, Theme.TextDim);
-            float picked = CoreWidgets.Slider(new Rect(x, y + 22f, width, 22f), SliderIds + id, value, lo, hi, 1f, Theme.HighlightGreen);
-            CoreWidgets.Tip(row, label, tip);
+            S.Label(new Rect(x, y, width * 0.7f, 22f), label, TextAnchor.MiddleLeft, S.TextBright);
+            S.Label(new Rect(x + width * 0.7f, y, width * 0.3f, 22f), text, TextAnchor.MiddleRight, S.TextDim);
+            float picked = S.Slider(new Rect(x, y + 22f, width, 22f), SliderIds + id, value, lo, hi, 1f, S.Green);
+            S.Tip(row, label, tip);
             y += SliderRowHeight;
             int result = Mathf.Clamp(Mathf.RoundToInt(picked), lo, hi);
             if (report && result != value) edited = true;
@@ -367,10 +369,10 @@ namespace RitualControl
         {
             int percent = Mathf.Clamp(Mathf.RoundToInt(value * 100f), 0, 100);
             Rect row = new Rect(x, y, width, SliderRowHeight);
-            Theme.Label(new Rect(x, y, width * 0.7f, 22f), label, TextAnchor.MiddleLeft, Theme.TextBright);
-            Theme.Label(new Rect(x + width * 0.7f, y, width * 0.3f, 22f), Texts.Percents[percent], TextAnchor.MiddleRight, Theme.TextDim);
-            float picked = CoreWidgets.Slider(new Rect(x, y + 22f, width, 22f), SliderIds + id, percent, 0f, 100f, 5f, Theme.HighlightGreen);
-            CoreWidgets.Tip(row, label, tip);
+            S.Label(new Rect(x, y, width * 0.7f, 22f), label, TextAnchor.MiddleLeft, S.TextBright);
+            S.Label(new Rect(x + width * 0.7f, y, width * 0.3f, 22f), Texts.Percents[percent], TextAnchor.MiddleRight, S.TextDim);
+            float picked = S.Slider(new Rect(x, y + 22f, width, 22f), SliderIds + id, percent, 0f, 100f, 5f, S.Green);
+            S.Tip(row, label, tip);
             y += SliderRowHeight;
             int result = Mathf.Clamp(Mathf.RoundToInt(picked), 0, 100);
             if (result == percent) return value;
@@ -382,9 +384,9 @@ namespace RitualControl
         {
             Rect row = new Rect(x, y, width, TickRowHeight);
             Rect box = new Rect(x, y + 2f, 24f, 24f);
-            bool? picked = CoreWidgets.Tick(box, label, value, Theme.HighlightGreen, true, false, false, -1f, label, tip);
-            Theme.Label(new Rect(box.xMax + 8f, y, width - box.width - 8f, TickRowHeight), label, TextAnchor.MiddleLeft, Theme.TextBright);
-            CoreWidgets.Tip(row, label, tip);
+            bool? picked = S.Tick(box, value, label, tip);
+            S.Label(new Rect(box.xMax + 8f, y, width - box.width - 8f, TickRowHeight), label, TextAnchor.MiddleLeft, S.TextBright);
+            S.Tip(row, label, tip);
             bool result = value;
             if (picked.HasValue && picked.Value != value) result = picked.Value;
             else if (Widgets.ButtonInvisible(new Rect(box.xMax, y, width - box.width, TickRowHeight))) result = !value;
