@@ -28,3 +28,6 @@ No more remembering to hold the festival, or a funeral that waits until you noti
 With [b]UI Rethemed - Core[/b], the tab and the settings page take on its look and follow the palette chosen in its settings. Not needed otherwise.
 Supports [b]These Are Our People[/b]'s rituals. Its appointment, which needs you to choose a post, is never started automatically, and its government rituals and redemption ask before being turned on.
 Safe to add to or remove from an existing save.
+
+[h2]Discord[/h2]
+Questions, bug reports and suggestions are welcome on [url=https://discord.gg/3Sfwq5C7np]Discord[/url].
