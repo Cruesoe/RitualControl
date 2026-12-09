@@ -43,6 +43,10 @@ namespace RitualControl
         public static string psychicHeading = "", psychicNote = "", cautionPsychicNote = "", cautionPsychicConfirm = "", pawnNone = "";
         public static string invokerAny = "", invokerPick = "", invokerPickTip = "", invokerClear = "";
         public static string targetNone = "", targetPick = "", targetPickTip = "", targetClear = "", maxChanters = "", maxChantersTip = "";
+        public static string searchHint = "", searchTitle = "", searchTip = "", noMatch = "";
+        public static string filterTitle = "", filterTip = "", filterAll = "", filterAllTip = "", filterOffTip = "", hideLocked = "", hideLockedTip = "";
+        public static string sortTitle = "", sortName = "", sortNameTip = "", sortStatus = "", sortStatusTip = "", sortLastStarted = "", sortLastStartedTip = "", sortKind = "", sortKindTip = "";
+        public static string ascending = "", descending = "";
 
         public static void Load()
         {
@@ -128,6 +132,28 @@ namespace RitualControl
             targetClear = "RitualControl_TargetClear".Translate();
             maxChanters = "RitualControl_MaxChanters".Translate();
             maxChantersTip = "RitualControl_MaxChantersTip".Translate();
+            searchHint = "RitualControl_SearchHint".Translate();
+            searchTitle = "RitualControl_SearchTitle".Translate();
+            searchTip = "RitualControl_SearchTip".Translate();
+            noMatch = "RitualControl_NoMatch".Translate();
+            filterTitle = "RitualControl_FilterTitle".Translate();
+            filterTip = "RitualControl_FilterTip".Translate();
+            filterAll = "RitualControl_Filter_All".Translate();
+            filterAllTip = "RitualControl_Filter_AllTip".Translate();
+            filterOffTip = "RitualControl_Filter_OffTip".Translate();
+            hideLocked = "RitualControl_HideLocked".Translate();
+            hideLockedTip = "RitualControl_HideLockedTip".Translate();
+            sortTitle = "RitualControl_SortTitle".Translate();
+            sortName = "RitualControl_Sort_Name".Translate();
+            sortNameTip = "RitualControl_Sort_NameTip".Translate();
+            sortStatus = "RitualControl_Sort_Status".Translate();
+            sortStatusTip = "RitualControl_Sort_StatusTip".Translate();
+            sortLastStarted = "RitualControl_Sort_LastStarted".Translate();
+            sortLastStartedTip = "RitualControl_Sort_LastStartedTip".Translate();
+            sortKind = "RitualControl_Sort_Kind".Translate();
+            sortKindTip = "RitualControl_Sort_KindTip".Translate();
+            ascending = "RitualControl_Ascending".Translate();
+            descending = "RitualControl_Descending".Translate();
         }
     }
 }

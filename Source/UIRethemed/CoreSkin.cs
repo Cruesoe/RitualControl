@@ -15,6 +15,10 @@ namespace RitualControlUIRethemed
         private readonly List<SummaryStat> summary = new List<SummaryStat>();
         private Action? close;
         private Action? closeLater;
+        // Session lifetime: the sort list converted to Core's form once
+        private SortList? sortList;
+        private SortChoices? choices;
+        private Func<SortChoices>? readChoices;
 
         static CoreSkin()
         {
@@ -123,6 +127,94 @@ namespace RitualControlUIRethemed
         public override bool? Tick(Rect box, bool value, string tipTitle, string tip)
         {
             return CoreWidgets.Tick(box, tipTitle, value, Theme.HighlightGreen, true, false, false, -1f, tipTitle, tip);
+        }
+
+        public override void StopSearchOnClickAway() => SearchField.StopOnClickAway();
+
+        public override bool Search(Rect rect, ref string text, string control, string hint, string? found) => SearchField.Draw(rect, ref text, control, hint, found);
+
+        public override float MenuButtonWidth(string label) => CoreWidgets.ButtonWidth(label, true);
+
+        public override void MenuButton(Rect rect, Rect screen, string label, bool active, string tipTitle, string tip, Func<List<MenuSection>> read, Func<bool> belongs)
+        {
+            bool open = Find.WindowStack.IsOpen<ChoiceMenu>();
+            if (!CoreWidgets.Button(rect, label, CoreWidgets.FilterTex, Theme.HighlightGreen, true, tip, GameFont.Small, tipTitle, active || open)) return;
+            if (open)
+            {
+                Failsafe.Later(() => Find.WindowStack.TryRemove(typeof(ChoiceMenu)));
+            }
+            else if (Time.realtimeSinceStartup - ChoiceMenu.closedAt > 0.2f)
+            {
+                Failsafe.Later(() => Find.WindowStack.Add(new ChoiceMenu(tipTitle, CoreWidgets.FilterTex, () => Sections(read()), screen, belongs)));
+            }
+        }
+
+        private List<ChoiceSection> Sections(List<MenuSection> read)
+        {
+            List<ChoiceSection> sections = new List<ChoiceSection>(read.Count);
+            for (int s = 0; s < read.Count; s++)
+            {
+                ChoiceSection section = new ChoiceSection { title = read[s].title };
+                List<MenuItem> items = read[s].items;
+                for (int i = 0; i < items.Count; i++)
+                {
+                    MenuItem item = items[i];
+                    section.items.Add(new ChoiceItem
+                    {
+                        label = item.label,
+                        tip = item.tip,
+                        icon = Icon(item.icon),
+                        accent = Theme.HighlightGreen,
+                        on = item.on,
+                        tick = item.tick,
+                        action = item.action
+                    });
+                }
+                sections.Add(section);
+            }
+            return sections;
+        }
+
+        public override float SortButtonWidth(string label) => SortMenu.ButtonWidth(label);
+
+        public override void SortButton(Rect rect, Rect screen, string label, bool descending, string tip, SortList list, Func<bool> belongs)
+        {
+            if (list != sortList)
+            {
+                sortList = list;
+                choices = Convert(list);
+                readChoices = ReadChoices;
+            }
+            SortMenu.Button(rect, screen, label, descending, tip, readChoices!, belongs);
+        }
+
+        private SortChoices ReadChoices()
+        {
+            SortChoices read = choices!;
+            read.sortBy = SortList.SortBy;
+            read.descending = SortList.Descending;
+            return read;
+        }
+
+        private SortChoices Convert(SortList list)
+        {
+            SortChoices converted = new SortChoices
+            {
+                title = list.title,
+                sortBy = SortList.SortBy,
+                descending = SortList.Descending,
+                pickSort = key =>
+                {
+                    if (key is ListSort sort) list.pick(sort);
+                },
+                setDescending = list.setDescending
+            };
+            for (int i = 0; i < list.sorts.Count; i++)
+            {
+                SortItem item = list.sorts[i];
+                converted.sorts.Add(new SortOption(item.key, item.label, Icon(item.icon), Theme.HighlightGreen, item.tip));
+            }
+            return converted;
         }
 
         public override void DrawSettings(Rect rect)

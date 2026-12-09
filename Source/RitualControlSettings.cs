@@ -13,6 +13,10 @@ namespace RitualControl
         public bool spareDoctors = true;
         public bool spareFirefighters = true;
         public int gapHours = UsualGapHours;
+        public ListFilter listFilter = ListFilter.All;
+        public bool hideLocked;
+        public ListSort listSort = ListSort.Name;
+        public bool listDescending;
 
         public bool WaitsAreDefault => waitForSafety && waitForFires && waitForPatients && gapHours == UsualGapHours;
 
@@ -28,6 +32,10 @@ namespace RitualControl
             Scribe_Values.Look(ref spareDoctors, "spareDoctors", true);
             Scribe_Values.Look(ref spareFirefighters, "spareFirefighters", true);
             Scribe_Values.Look(ref gapHours, "gapHours", UsualGapHours);
+            Scribe_Values.Look(ref listFilter, "listFilter", ListFilter.All);
+            Scribe_Values.Look(ref hideLocked, "hideLocked");
+            Scribe_Values.Look(ref listSort, "listSort", ListSort.Name);
+            Scribe_Values.Look(ref listDescending, "listDescending");
         }
 
         public void ResetWaits()
