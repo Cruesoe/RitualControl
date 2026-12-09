@@ -173,19 +173,17 @@ namespace RitualControl
             return true;
         }
 
-        // Fills candidates with usable spots on the map, the pinned spot first
         private static string? Spots(RitualEntry entry, RitualConfig config, Map map)
         {
             Precept_Ritual ritual = entry.precept!;
-            RitualObligationTargetFilter filter = ritual.obligationTargetFilter;
             if (!ritual.activeObligations.NullOrEmpty())
             {
                 List<RitualObligation> obligations = ritual.activeObligations.ToList();
-                for (int i = 0; i < obligations.Count && candidates.Count < MaxCandidates; i++) AddSpots(filter, obligations[i], map);
+                for (int i = 0; i < obligations.Count && candidates.Count < MaxCandidates; i++) AddSpots(ritual, obligations[i], map);
             }
             else if (ritual.isAnytime)
             {
-                AddSpots(filter, null, map);
+                AddSpots(ritual, null, map);
             }
             else
             {
@@ -205,15 +203,17 @@ namespace RitualControl
             return null;
         }
 
-        private static void AddSpots(RitualObligationTargetFilter filter, RitualObligation? obligation, Map map)
+        private static void AddSpots(Precept_Ritual ritual, RitualObligation? obligation, Map map)
         {
+            RitualObligationTargetFilter filter = ritual.obligationTargetFilter;
             IEnumerable<TargetInfo> targets;
             try
             {
                 targets = filter.GetTargets(obligation, map).ToList();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.WarningOnce("[Ritual Control] Couldn't list spots for " + ritual.def.defName + ": " + ex, ritual.Id ^ 0x5B07);
                 return;
             }
             foreach (TargetInfo target in targets)
@@ -225,7 +225,6 @@ namespace RitualControl
             }
         }
 
-        // Spots any ritual could use on the map right now, for the pin menu
         public static List<TargetInfo> UsableSpots(RitualEntry entry, Map map)
         {
             if (entry.kind == StartKind.Psychic) return PsychicStarter.UsableSpots(entry, map);
@@ -246,7 +245,6 @@ namespace RitualControl
             return found;
         }
 
-        // Fills candidates with colonists who can use the ritual's ability, best speakers first
         private static string? Organizers(RitualEntry entry, RitualConfig config, Map map)
         {
             Precept_Ritual ritual = entry.precept!;

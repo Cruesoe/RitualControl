@@ -23,6 +23,7 @@ namespace RitualControlUIRethemed
         static CoreSkin()
         {
             Use(new CoreSkin());
+            SettingsWindow.UseTheme(RitualControlMod.Instance);
         }
 
         public override Color TextBright => Theme.TextBright;

@@ -230,7 +230,6 @@ namespace RitualControl
             Reshow(catalog);
         }
 
-        // The groups and rows the search and filter let through, sorted, and the toolbar's texts
         private void Reshow(RitualCatalog catalog)
         {
             RitualControlSettings settings = RitualControlMod.Settings;
@@ -258,6 +257,7 @@ namespace RitualControl
                 listHeight += GroupHeight + RowGap;
                 if (!group.folded) listHeight += rows.Count * (RowHeight + RowGap);
             }
+            if (count > 0 && !IsShown(selectedId)) selectedId = shownRows[shownGroups[0]][0].id;
             found = "RitualControl_SearchFound".Translate(count);
             filterLabel = settings.listFilter switch
             {
@@ -268,6 +268,19 @@ namespace RitualControl
             };
             sortLabel = SortLabel(settings.listSort);
             sortTip = "RitualControl_SortTip".Translate(sortLabel.UncapitalizeFirst(), settings.listDescending ? Texts.descending : Texts.ascending);
+        }
+
+        private bool IsShown(int id)
+        {
+            for (int g = 0; g < shownGroups.Count; g++)
+            {
+                List<RitualEntry> rows = shownRows[shownGroups[g]];
+                for (int i = 0; i < rows.Count; i++)
+                {
+                    if (rows[i].id == id) return true;
+                }
+            }
+            return false;
         }
 
         private bool Shows(RitualEntry entry, RitualControlSettings settings, string text)

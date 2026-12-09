@@ -91,6 +91,8 @@
   <RitualControl_SpotPinTip>Choose a spot on this map to try first. If it can't be used, the best other spot is used.</RitualControl_SpotPinTip>
   <RitualControl_SpotClear>Any spot</RitualControl_SpotClear>
   <RitualControl_SpotNone>No spot on this map can hold this ritual right now</RitualControl_SpotNone>
+  <RitualControl_SpotNotDue>A spot can be chosen while this ritual is due.</RitualControl_SpotNotDue>
+  <RitualControl_SpotNotDueDate>A spot can be chosen while this ritual is due, from {0}.</RitualControl_SpotNotDueDate>
   <RitualControl_SpotAbility>Held wherever the colonist leading it chooses.</RitualControl_SpotAbility>
 
   <RitualControl_StartNow>Start now</RitualControl_StartNow>

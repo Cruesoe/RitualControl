@@ -111,7 +111,6 @@ namespace RitualControl
             return true;
         }
 
-        // Why nothing should start on this map now, or null
         public static string? MapBlock(Map map, RitualControlGame game)
         {
             RitualControlSettings settings = RitualControlMod.Settings;
@@ -160,7 +159,6 @@ namespace RitualControl
             return false;
         }
 
-        // Conditions on the colonists as a whole, checked before a scheduled start
         public static string? ColonyBlock(RitualConfig config, Map map)
         {
             List<Pawn> colonists = map.mapPawns.FreeColonistsSpawned;

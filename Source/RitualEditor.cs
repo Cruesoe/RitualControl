@@ -5,7 +5,6 @@ using Verse;
 
 namespace RitualControl
 {
-    // The right-hand panel: one ritual's schedule, conditions and who joins
     public class RitualEditor
     {
         private const float LineHeight = 24f;
@@ -247,7 +246,7 @@ namespace RitualControl
         {
             Line(ref y, x, width, line, chosen ? S.TextBright : S.TextDim);
             float half = Mathf.Floor((width - 4f) / 2f);
-            if (S.Button(new Rect(x, y, half, ButtonHeight), pick, Texts.PeopleTex, S.Green, map != null, pickTip))
+            if (S.Button(new Rect(x, y, half, ButtonHeight), pick, Texts.PeopleTex, S.Green, map != null, map != null ? pickTip : Texts.startNowNoMap))
             {
                 S.Later(open);
             }
@@ -291,7 +290,7 @@ namespace RitualControl
             Line(ref y, x, width, pinnedLabel, config.pinned != null ? S.TextBright : S.TextDim);
             float half = Mathf.Floor((width - 4f) / 2f);
             Map? map = Find.CurrentMap;
-            if (S.Button(new Rect(x, y, half, ButtonHeight), Texts.spotPin, Texts.SpotTex, S.Green, map != null, Texts.spotPinTip))
+            if (S.Button(new Rect(x, y, half, ButtonHeight), Texts.spotPin, Texts.SpotTex, S.Green, map != null, map != null ? Texts.spotPinTip : Texts.startNowNoMap))
             {
                 S.Later(() => PinMenu(entry, config, map!));
             }
@@ -319,8 +318,16 @@ namespace RitualControl
                     if (Mouse.IsOver(rect)) TargetHighlighter.Highlight(thing, true, true, false);
                 }));
             }
-            if (options.Count == 0) options.Add(new FloatMenuOption(Texts.spotNone, null));
+            if (options.Count == 0) options.Add(new FloatMenuOption(NoSpotReason(entry), null));
             Find.WindowStack.Add(new FloatMenu(options));
+        }
+
+        private static string NoSpotReason(RitualEntry entry)
+        {
+            Precept_Ritual? ritual = entry.precept;
+            if (entry.kind != StartKind.Spot || ritual == null || ritual.isAnytime || !ritual.activeObligations.NullOrEmpty()) return Texts.spotNone;
+            RitualObligationTrigger_Date? date = entry.Date;
+            return date != null ? (string)"RitualControl_SpotNotDueDate".Translate(date.DateString) : Texts.spotNotDue;
         }
 
         private static void Footer(Rect rect, RitualEntry entry, RitualConfig config)
