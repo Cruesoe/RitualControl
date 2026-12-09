@@ -14,6 +14,8 @@ namespace RitualControl
         public int from = 10;
         public int to = 20;
         public int minDays;
+        // Date rituals only: days after the date a start is still tried
+        public int lateDays = NoLimit;
         public bool waitOutPenalty = true;
         public int minColonists = 1;
         public float minMood;
@@ -55,6 +57,7 @@ namespace RitualControl
             Scribe_Values.Look(ref from, "from", 10);
             Scribe_Values.Look(ref to, "to", 20);
             Scribe_Values.Look(ref minDays, "minDays");
+            Scribe_Values.Look(ref lateDays, "lateDays", NoLimit);
             Scribe_Values.Look(ref waitOutPenalty, "waitOutPenalty", true);
             Scribe_Values.Look(ref minColonists, "minColonists", 1);
             Scribe_Values.Look(ref minMood, "minMood");

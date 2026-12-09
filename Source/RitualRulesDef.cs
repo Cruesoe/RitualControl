@@ -3,7 +3,6 @@ using Verse;
 
 namespace RitualControl
 {
-    // Rituals that are never started automatically, or that warn before being turned on
     public class RitualRulesDef : Def
     {
         public List<string> never = new List<string>();
@@ -37,7 +36,7 @@ namespace RitualControl
             if (prefixes == null) return false;
             for (int i = 0; i < prefixes.Count; i++)
             {
-                if (defName.StartsWith(prefixes[i])) return true;
+                if (defName.StartsWith(prefixes[i], System.StringComparison.Ordinal)) return true;
             }
             return false;
         }

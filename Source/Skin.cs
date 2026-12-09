@@ -8,6 +8,9 @@ namespace RitualControl
     // The vanilla look; the UI Rethemed add-on replaces Current with its own skin when Core is active
     public class Skin
     {
+        // Session lifetime: loaded on first draw
+        private static Texture2D? sortingTex;
+        private static Texture2D? sortingDescendingTex;
         private static readonly Skin Vanilla = new Skin();
         private static readonly Color Faint = new Color(1f, 1f, 1f, 0.35f);
         private static readonly Color Yellow = new Color(1f, 0.85f, 0.4f);
@@ -249,6 +252,79 @@ namespace RitualControl
             bool now = value;
             Widgets.Checkbox(box.x, box.y, ref now, box.width);
             return now == value ? null : now;
+        }
+
+        public virtual void StopSearchOnClickAway()
+        {
+        }
+
+        // True when the text changed; a click outside or Escape lets go of the keyboard
+        public virtual bool Search(Rect rect, ref string text, string control, string hint, string? found)
+        {
+            Event e = Event.current;
+            if (GUI.GetNameOfFocusedControl() == control)
+            {
+                if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape)
+                {
+                    UI.UnfocusCurrentControl();
+                    e.Use();
+                }
+                else if (e.type == EventType.MouseDown && !rect.Contains(e.mousePosition))
+                {
+                    UI.UnfocusCurrentControl();
+                }
+            }
+            GUI.SetNextControlName(control);
+            string next = Widgets.TextField(rect, text);
+            if (next.Length == 0 && GUI.GetNameOfFocusedControl() != control) LabelTruncated(rect.ContractedBy(6f, 0f), hint, TextAnchor.MiddleLeft, TextFaint);
+            if (next == text) return false;
+            text = next;
+            return true;
+        }
+
+        public virtual float MenuButtonWidth(string label) => Text.CalcSize(label).x + 40f;
+
+        public virtual void MenuButton(Rect rect, Rect screen, string label, bool active, string tipTitle, string tip, Func<List<MenuSection>> read, Func<bool> belongs)
+        {
+            if (Widgets.ButtonText(rect, label))
+            {
+                List<FloatMenuOption> options = new List<FloatMenuOption>();
+                List<MenuSection> sections = read();
+                for (int s = 0; s < sections.Count; s++)
+                {
+                    List<MenuItem> items = sections[s].items;
+                    for (int i = 0; i < items.Count; i++)
+                    {
+                        MenuItem item = items[i];
+                        options.Add(new FloatMenuOption(item.label, item.action, item.on ? Widgets.CheckboxOnTex : Widgets.CheckboxOffTex, Color.white));
+                    }
+                }
+                Find.WindowStack.Add(new FloatMenu(options, tipTitle));
+            }
+            if (active) Widgets.DrawHighlightSelected(rect);
+            Tip(rect, tipTitle, tip);
+        }
+
+        public virtual float SortButtonWidth(string label) => Text.CalcSize(label).x + 40f;
+
+        public virtual void SortButton(Rect rect, Rect screen, string label, bool descending, string tip, SortList list, Func<bool> belongs)
+        {
+            if (Widgets.ButtonText(new Rect(rect.x, rect.y, rect.width - 26f, rect.height), label))
+            {
+                List<FloatMenuOption> options = new List<FloatMenuOption>();
+                for (int i = 0; i < list.sorts.Count; i++)
+                {
+                    ListSort key = list.sorts[i].key;
+                    options.Add(new FloatMenuOption(list.sorts[i].label, () => list.pick(key)));
+                }
+                Find.WindowStack.Add(new FloatMenu(options, list.title));
+            }
+            Rect direction = new Rect(rect.xMax - 24f, rect.y + (rect.height - 24f) / 2f, 24f, 24f);
+            Texture2D arrow = descending
+                ? sortingDescendingTex ??= ContentFinder<Texture2D>.Get("UI/Icons/SortingDescending")
+                : sortingTex ??= ContentFinder<Texture2D>.Get("UI/Icons/Sorting");
+            if (Widgets.ButtonImage(direction, arrow)) list.setDescending(!descending);
+            Tip(rect, list.title, tip);
         }
 
         public virtual void DrawSettings(Rect rect) => SettingsPage.Draw(rect);

@@ -134,7 +134,6 @@ namespace RitualControl
             return own;
         }
 
-        // Fills spots with the player's ritual spots on the map that are free and clear, the pinned spot first
         private static string? Spots(PsychicRitualDef def, RitualConfig config, Map map)
         {
             string? firstFail = null;
@@ -166,7 +165,6 @@ namespace RitualControl
             return firstFail;
         }
 
-        // Spots on the map the ritual could use now, for the pin menu
         public static List<TargetInfo> UsableSpots(RitualEntry entry, Map map)
         {
             List<TargetInfo> found = new List<TargetInfo>();
@@ -238,7 +236,6 @@ namespace RitualControl
             return null;
         }
 
-        // Free colonists on the map, the most psychically sensitive first
         private static void Candidates(Map map)
         {
             pawns.Clear();
@@ -267,7 +264,6 @@ namespace RitualControl
             return text.NullOrEmpty() ? null : text;
         }
 
-        // Pawns the role could take on the map now, for the tab's pickers
         public static List<Pawn> PawnsFor(PsychicRitualRoleDef role, Map map, bool prisoners)
         {
             List<Pawn> found = new List<Pawn>();

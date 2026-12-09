@@ -43,6 +43,16 @@ namespace RitualControl
         public static string psychicHeading = "", psychicNote = "", cautionPsychicNote = "", cautionPsychicConfirm = "", pawnNone = "";
         public static string invokerAny = "", invokerPick = "", invokerPickTip = "", invokerClear = "";
         public static string targetNone = "", targetPick = "", targetPickTip = "", targetClear = "", maxChanters = "", maxChantersTip = "";
+        public static string searchHint = "", searchTitle = "", searchTip = "", noMatch = "";
+        public static string filterTitle = "", filterTip = "", filterAll = "", filterAllTip = "", filterOffTip = "", hideLocked = "", hideLockedTip = "";
+        public static string sortTitle = "", sortName = "", sortNameTip = "", sortStatus = "", sortStatusTip = "", sortLastStarted = "", sortLastStartedTip = "", sortKind = "", sortKindTip = "";
+        public static string ascending = "", descending = "";
+        public static string dateModeTip = "", lateDays = "", lateDaysTip = "", lateDaysNone = "", lateDaysAll = "", spotNotDue = "";
+        public static string settingsTabName = "", settingsWindow = "", settingsWait = "", settingsSpare = "";
+        public static string settingsSafety = "", settingsSafetyTip = "", settingsFires = "", settingsFiresTip = "", settingsPatients = "", settingsPatientsTip = "";
+        public static string settingsGap = "", settingsGapTip = "", settingsDoctors = "", settingsDoctorsTip = "", settingsFirefighters = "", settingsFirefightersTip = "";
+        public static string settingsWidthTip = "", settingsHeightTip = "", settingsReset = "", settingsResetTip = "", settingsResetNothing = "";
+        public static string settingsResetWindow = "", settingsResetWindowTip = "", settingsAllOn = "", settingsChanged = "";
 
         public static void Load()
         {
@@ -128,6 +138,59 @@ namespace RitualControl
             targetClear = "RitualControl_TargetClear".Translate();
             maxChanters = "RitualControl_MaxChanters".Translate();
             maxChantersTip = "RitualControl_MaxChantersTip".Translate();
+            searchHint = "RitualControl_SearchHint".Translate();
+            searchTitle = "RitualControl_SearchTitle".Translate();
+            searchTip = "RitualControl_SearchTip".Translate();
+            noMatch = "RitualControl_NoMatch".Translate();
+            filterTitle = "RitualControl_FilterTitle".Translate();
+            filterTip = "RitualControl_FilterTip".Translate();
+            filterAll = "RitualControl_Filter_All".Translate();
+            filterAllTip = "RitualControl_Filter_AllTip".Translate();
+            filterOffTip = "RitualControl_Filter_OffTip".Translate();
+            hideLocked = "RitualControl_HideLocked".Translate();
+            hideLockedTip = "RitualControl_HideLockedTip".Translate();
+            sortTitle = "RitualControl_SortTitle".Translate();
+            sortName = "RitualControl_Sort_Name".Translate();
+            sortNameTip = "RitualControl_Sort_NameTip".Translate();
+            sortStatus = "RitualControl_Sort_Status".Translate();
+            sortStatusTip = "RitualControl_Sort_StatusTip".Translate();
+            sortLastStarted = "RitualControl_Sort_LastStarted".Translate();
+            sortLastStartedTip = "RitualControl_Sort_LastStartedTip".Translate();
+            sortKind = "RitualControl_Sort_Kind".Translate();
+            sortKindTip = "RitualControl_Sort_KindTip".Translate();
+            ascending = "RitualControl_Ascending".Translate();
+            descending = "RitualControl_Descending".Translate();
+            dateModeTip = "RitualControl_DateModeTip".Translate();
+            lateDays = "RitualControl_LateDays".Translate();
+            lateDaysTip = "RitualControl_LateDaysTip".Translate(RitualDate.MaxLateDays);
+            lateDaysNone = "RitualControl_LateDaysNone".Translate();
+            lateDaysAll = "RitualControl_LateDaysAll".Translate();
+            spotNotDue = "RitualControl_SpotNotDue".Translate();
+            settingsTabName = "RitualControl_Settings_TabName".Translate();
+            settingsWindow = "RitualControl_Settings_Window".Translate();
+            settingsWait = "RitualControl_Settings_Wait".Translate();
+            settingsSpare = "RitualControl_Settings_Spare".Translate();
+            settingsSafety = "RitualControl_Settings_Safety".Translate();
+            settingsSafetyTip = "RitualControl_Settings_SafetyTip".Translate();
+            settingsFires = "RitualControl_Settings_Fires".Translate();
+            settingsFiresTip = "RitualControl_Settings_FiresTip".Translate();
+            settingsPatients = "RitualControl_Settings_Patients".Translate();
+            settingsPatientsTip = "RitualControl_Settings_PatientsTip".Translate();
+            settingsGap = "RitualControl_Settings_Gap".Translate();
+            settingsGapTip = "RitualControl_Settings_GapTip".Translate();
+            settingsDoctors = "RitualControl_Settings_Doctors".Translate();
+            settingsDoctorsTip = "RitualControl_Settings_DoctorsTip".Translate();
+            settingsFirefighters = "RitualControl_Settings_Firefighters".Translate();
+            settingsFirefightersTip = "RitualControl_Settings_FirefightersTip".Translate();
+            settingsWidthTip = "RitualControl_Settings_WidthTip".Translate();
+            settingsHeightTip = "RitualControl_Settings_HeightTip".Translate();
+            settingsReset = "RitualControl_Settings_Reset".Translate();
+            settingsResetTip = "RitualControl_Settings_ResetTip".Translate();
+            settingsResetNothing = "RitualControl_Settings_ResetNothing".Translate();
+            settingsResetWindow = "RitualControl_Settings_ResetWindow".Translate();
+            settingsResetWindowTip = "RitualControl_Settings_ResetWindowTip".Translate();
+            settingsAllOn = "RitualControl_Settings_AllOn".Translate();
+            settingsChanged = "RitualControl_Settings_Changed".Translate();
         }
     }
 }

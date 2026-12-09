@@ -16,11 +16,17 @@ namespace RitualControl
         public readonly bool caution;
         public readonly string label;
         public readonly string type;
+        private readonly RitualObligationTrigger_Date? dateTrigger;
 
         public RitualEntry(Precept_Ritual precept)
         {
             this.precept = precept;
             id = precept.Id;
+            List<RitualObligationTrigger>? triggers = precept.obligationTriggers;
+            if (triggers != null)
+            {
+                for (int i = 0; i < triggers.Count && dateTrigger == null; i++) dateTrigger = triggers[i] as RitualObligationTrigger_Date;
+            }
             ability = RitualCatalog.AbilityFor(precept.def);
             kind = precept.obligationTargetFilter != null ? StartKind.Spot
                 : precept.targetFilter != null && ability != null ? StartKind.Ability
@@ -48,6 +54,9 @@ namespace RitualControl
         }
 
         public Ideo? Ideo => precept?.ideo;
+
+        // Null unless the ritual is held once a year on a date; an ideoligion can make a date ritual anytime instead
+        public RitualObligationTrigger_Date? Date => precept != null && !precept.isAnytime ? dateTrigger : null;
 
         public Texture2D Icon => precept != null ? precept.Icon : psychic!.uiIcon;
 

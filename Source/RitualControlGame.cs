@@ -82,7 +82,6 @@ namespace RitualControl
             catalog.Refresh();
         }
 
-        // Drops settings for rituals that no longer exist and starts for maps that are gone
         private void Prune()
         {
             HashSet<int> ids = new HashSet<int>();

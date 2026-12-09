@@ -21,7 +21,7 @@ namespace RitualControl
             {
                 RitualEntry entry = all[i];
                 if (entry.locked != null || !game.TryGetConfig(entry, out RitualConfig config) || !config.enabled) continue;
-                if (!Due(config, map, out string waiting))
+                if (!Obliged(entry, config, out string waiting) || !Due(config, map, entry.Date != null, out waiting))
                 {
                     config.SetStatus(waiting, false);
                     continue;
@@ -48,11 +48,33 @@ namespace RitualControl
             }
         }
 
-        // Whether the ritual's own schedule allows a start now
-        public static bool Due(RitualConfig config, Map map, out string waiting)
+        // A ritual held only when due needs an active obligation, and a date ritual one no more days old than allowed
+        public static bool Obliged(RitualEntry entry, RitualConfig config, out string waiting)
+        {
+            waiting = "";
+            Precept_Ritual? ritual = entry.precept;
+            if (ritual == null || ritual.isAnytime || entry.kind != StartKind.Spot) return true;
+            RitualObligationTrigger_Date? date = entry.Date;
+            List<RitualObligation>? obligations = ritual.activeObligations;
+            if (!obligations.NullOrEmpty())
+            {
+                if (date == null || config.lateDays == RitualConfig.NoLimit) return true;
+                for (int i = 0; i < obligations!.Count; i++)
+                {
+                    if (obligations[i].ActiveForTicks < (config.lateDays + 1) * TicksPerDay) return true;
+                }
+            }
+            waiting = date != null
+                ? "RitualControl_Status_NextDate".Translate(date.DateString, RitualDate.TicksUntil(date).ToStringTicksToPeriod())
+                : "RitualControl_Status_NotDue".Translate();
+            return false;
+        }
+
+        // Whether the ritual's own schedule allows a start now; days between starts don't apply to a yearly ritual
+        public static bool Due(RitualConfig config, Map map, bool yearly, out string waiting)
         {
             int now = Find.TickManager.TicksGame;
-            if (config.minDays > 0 && config.lastStartTick >= 0 && now - config.lastStartTick < config.minDays * TicksPerDay)
+            if (!yearly && config.minDays > 0 && config.lastStartTick >= 0 && now - config.lastStartTick < config.minDays * TicksPerDay)
             {
                 waiting = "RitualControl_Status_Days".Translate((config.lastStartTick + config.minDays * TicksPerDay - now).ToStringTicksToPeriod());
                 return false;
@@ -89,7 +111,6 @@ namespace RitualControl
             return true;
         }
 
-        // Why nothing should start on this map now, or null
         public static string? MapBlock(Map map, RitualControlGame game)
         {
             RitualControlSettings settings = RitualControlMod.Settings;
@@ -138,7 +159,6 @@ namespace RitualControl
             return false;
         }
 
-        // Conditions on the colonists as a whole, checked before a scheduled start
         public static string? ColonyBlock(RitualConfig config, Map map)
         {
             List<Pawn> colonists = map.mapPawns.FreeColonistsSpawned;

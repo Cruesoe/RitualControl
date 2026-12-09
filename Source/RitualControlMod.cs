@@ -19,6 +19,7 @@ namespace RitualControl
 
         public override void DoSettingsWindowContents(Rect inRect)
         {
+            Texts.Load();
             try
             {
                 Skin.Current.DrawSettings(inRect);

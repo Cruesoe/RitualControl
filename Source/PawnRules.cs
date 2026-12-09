@@ -4,7 +4,6 @@ using Verse.AI;
 
 namespace RitualControl
 {
-    // Who an automatic start may take from what they're doing
     public static class PawnRules
     {
         public static string? WhyNot(Pawn pawn, RitualConfig config, TargetInfo target, bool ignoreTemperature)
