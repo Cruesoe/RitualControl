@@ -56,6 +56,11 @@
   <RitualControl_To>Until</RitualControl_To>
   <RitualControl_ToTip>The hour the window ends. A window may run past midnight. Equal hours mean all day.</RitualControl_ToTip>
   <RitualControl_WhenDueNote>Checked at the start of every hour.</RitualControl_WhenDueNote>
+  <RitualControl_DateModeTip>Applies on the ritual's date, and on each later day it's still allowed.\nAt a set hour: starts at that hour, or up to a few hours late if something holds it up.\nBetween hours: starts at the first chance in that window.\nWhenever possible: starts as soon as nothing holds it up.</RitualControl_DateModeTip>
+  <RitualControl_LateDays>Days after its date it may still start</RitualControl_LateDays>
+  <RitualControl_LateDaysTip>If something holds the ritual up on its date, it's tried again on the following days, up to this many. The game lets a date ritual be held for {0} days after its date.</RitualControl_LateDaysTip>
+  <RitualControl_LateDaysNone>Only on its date</RitualControl_LateDaysNone>
+  <RitualControl_LateDaysAll>As long as the game allows</RitualControl_LateDaysAll>
   <RitualControl_MinDays>Days between automatic starts</RitualControl_MinDays>
   <RitualControl_MinDaysTip>The fewest days between two automatic starts of this ritual. 0 lets it run as often as its schedule allows.</RitualControl_MinDaysTip>
   <RitualControl_WaitPenalty>Wait until it's no longer "performed recently"</RitualControl_WaitPenalty>
@@ -94,7 +99,11 @@
   <RitualControl_StartedNow>Started by hand</RitualControl_StartedNow>
 
   <RitualControl_AnytimeNote>Can be held at any time.</RitualControl_AnytimeNote>
-  <RitualControl_DueNote>Held only when it's due, such as a funeral after a death or a date ritual on its day.</RitualControl_DueNote>
+  <RitualControl_DueNote>Held only when it's due, such as a funeral after a death.</RitualControl_DueNote>
+  <RitualControl_DateNote>Held once a year, on {0}. It can be held that day or up to {1} days later.</RitualControl_DateNote>
+  <RitualControl_OffDate>Off, held on {0}</RitualControl_OffDate>
+  <RitualControl_Summary_Date>{0}, {1}</RitualControl_Summary_Date>
+  <RitualControl_Status_NextDate>Next on {0}, in {1}</RitualControl_Status_NextDate>
   <RitualControl_AbilityNote>Led by a colonist with the ability to start it. The best speaker free at the time leads it.</RitualControl_AbilityNote>
   <RitualControl_CautionNote>Started automatically, this ritual chooses who it affects by itself. Check its roles in the begin-ritual window before turning it on.</RitualControl_CautionNote>
   <RitualControl_LastStatus>Last check: {0}</RitualControl_LastStatus>

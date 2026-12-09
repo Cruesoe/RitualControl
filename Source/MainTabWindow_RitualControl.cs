@@ -202,7 +202,8 @@ namespace RitualControl
                     }
                     else if (!game.TryGetConfig(entry, out RitualConfig config) || !config.enabled)
                     {
-                        line = Texts.off;
+                        RitualObligationTrigger_Date? date = entry.Date;
+                        line = date == null ? Texts.off : (string)"RitualControl_OffDate".Translate(date.DateString);
                         rank = OffRank;
                         if (config != null) lastStart = config.lastStartTick;
                     }
@@ -211,7 +212,7 @@ namespace RitualControl
                         on++;
                         isBad = config.statusBad;
                         if (isBad) bad++;
-                        line = config.status.NullOrEmpty() ? ScheduleText.Summary(config) : config.status;
+                        line = config.status.NullOrEmpty() ? ScheduleText.Summary(config, entry.Date) : config.status;
                         rank = isBad ? HeldUpRank : OnRank;
                         lastStart = config.lastStartTick;
                     }

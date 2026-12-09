@@ -5,7 +5,7 @@ No more remembering to hold the festival, or a funeral that waits until you noti
 [h2]Features[/h2]
 [list]
 [*][b]Rituals tab:[/b] Every ritual of your ideoligions is listed in one place, grouped by ideoligion and including hidden ones. Each shows its schedule, or why it last couldn't start. Search by name or kind, show only automatic, held up or off rituals, hide the ones that can't be automated, and sort by name, status, last started or kind.
-[*][b]When:[/b] A ritual can start at a set hour (and up to a few hours late if something holds it up), once a day in a window of hours, or whenever possible. You can set the fewest days between starts, and wait until a ritual is no longer "performed recently".
+[*][b]When:[/b] A ritual can start at a set hour (and up to a few hours late if something holds it up), once a day in a window of hours, or whenever possible. You can set the fewest days between starts, and wait until a ritual is no longer "performed recently". Date rituals show their date, start on it, and can be allowed a few days late if something holds them up.
 [*][b]Only if:[/b] A ritual starts only with enough colonists on the map, a high enough average mood, and a high enough expected quality, as the begin-ritual window would show it.
 [*][b]Who takes part:[/b] Set the most spectators (the ritual's own believers are kept first), and whether to wake sleepers, keep to allowed areas and include slaves. A colonist who can't take part is left out, rather than the whole ritual being called off.
 [*][b]Where:[/b] Pin a preferred spot, or let the best one be chosen.

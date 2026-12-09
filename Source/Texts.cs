@@ -47,6 +47,7 @@ namespace RitualControl
         public static string filterTitle = "", filterTip = "", filterAll = "", filterAllTip = "", filterOffTip = "", hideLocked = "", hideLockedTip = "";
         public static string sortTitle = "", sortName = "", sortNameTip = "", sortStatus = "", sortStatusTip = "", sortLastStarted = "", sortLastStartedTip = "", sortKind = "", sortKindTip = "";
         public static string ascending = "", descending = "";
+        public static string dateModeTip = "", lateDays = "", lateDaysTip = "", lateDaysNone = "", lateDaysAll = "";
 
         public static void Load()
         {
@@ -154,6 +155,11 @@ namespace RitualControl
             sortKindTip = "RitualControl_Sort_KindTip".Translate();
             ascending = "RitualControl_Ascending".Translate();
             descending = "RitualControl_Descending".Translate();
+            dateModeTip = "RitualControl_DateModeTip".Translate();
+            lateDays = "RitualControl_LateDays".Translate();
+            lateDaysTip = "RitualControl_LateDaysTip".Translate(RitualDate.MaxLateDays);
+            lateDaysNone = "RitualControl_LateDaysNone".Translate();
+            lateDaysAll = "RitualControl_LateDaysAll".Translate();
         }
     }
 }

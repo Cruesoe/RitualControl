@@ -104,7 +104,11 @@ namespace RitualControl
             {
                 Precept_Ritual precept = entry.precept!;
                 heading = entry.type.NullOrEmpty() ? precept.ideo.name : entry.type + " - " + precept.ideo.name;
-                note = entry.kind == StartKind.Ability ? Texts.abilityNote : precept.isAnytime ? Texts.anytimeNote : Texts.dueNote;
+                RitualObligationTrigger_Date? date = entry.Date;
+                note = entry.kind == StartKind.Ability ? Texts.abilityNote
+                    : precept.isAnytime ? Texts.anytimeNote
+                    : date != null ? "RitualControl_DateNote".Translate(date.DateString, RitualDate.MaxLateDays)
+                    : Texts.dueNote;
             }
             Thing? pinned = config.pinned;
             pinnedLabel = pinned != null && pinned.Spawned ? (string)"RitualControl_SpotPinned".Translate(pinned.LabelCap, pinned.Map.Parent.LabelCap) : Texts.spotAny;
@@ -115,10 +119,12 @@ namespace RitualControl
         {
             S.Section(ref y, x, width, Texts.scheduleTitle);
             y += 2f;
+            bool yearly = entry.Date != null;
+            string modeTip = yearly ? Texts.dateModeTip : Texts.modeTip;
             float third = Mathf.Floor((width - 8f) / 3f);
-            ModeButton(new Rect(x, y, third, ButtonHeight), Texts.modeAtHour, ScheduleMode.AtHour, config);
-            ModeButton(new Rect(x + third + 4f, y, third, ButtonHeight), Texts.modeBetween, ScheduleMode.Between, config);
-            ModeButton(new Rect(x + (third + 4f) * 2f, y, width - (third + 4f) * 2f, ButtonHeight), Texts.modeWhenDue, ScheduleMode.WhenDue, config);
+            ModeButton(new Rect(x, y, third, ButtonHeight), Texts.modeAtHour, modeTip, ScheduleMode.AtHour, config);
+            ModeButton(new Rect(x + third + 4f, y, third, ButtonHeight), Texts.modeBetween, modeTip, ScheduleMode.Between, config);
+            ModeButton(new Rect(x + (third + 4f) * 2f, y, width - (third + 4f) * 2f, ButtonHeight), Texts.modeWhenDue, modeTip, ScheduleMode.WhenDue, config);
             y += ButtonHeight + 6f;
             switch (config.mode)
             {
@@ -135,7 +141,22 @@ namespace RitualControl
                     y += 4f;
                     break;
             }
-            config.minDays = IntSlider(ref y, x, width, 5, Texts.minDays, Texts.minDaysTip, config.minDays, 0, 30, Texts.Numbers);
+            if (yearly)
+            {
+                int max = RitualDate.MaxLateDays;
+                int shown = config.lateDays == RitualConfig.NoLimit ? max : Mathf.Min(config.lateDays, max);
+                int picked = IntSliderText(ref y, x, width, 11, Texts.lateDays, Texts.lateDaysTip, shown, 0, max, RitualDate.LateDaysText(shown));
+                int value = picked >= max ? RitualConfig.NoLimit : picked;
+                if (value != config.lateDays)
+                {
+                    config.lateDays = value;
+                    Changed(config);
+                }
+            }
+            else
+            {
+                config.minDays = IntSlider(ref y, x, width, 5, Texts.minDays, Texts.minDaysTip, config.minDays, 0, 30, Texts.Numbers);
+            }
             if (entry.precept != null && entry.precept.isAnytime && entry.precept.def.useRepeatPenalty)
             {
                 config.waitOutPenalty = TickRow(ref y, x, width, Texts.waitPenalty, Texts.waitPenaltyTip, config.waitOutPenalty);
@@ -143,10 +164,10 @@ namespace RitualControl
             y += SectionGap;
         }
 
-        private static void ModeButton(Rect rect, string label, ScheduleMode mode, RitualConfig config)
+        private static void ModeButton(Rect rect, string label, string tip, ScheduleMode mode, RitualConfig config)
         {
             bool on = config.mode == mode;
-            if (S.Button(rect, label, null, S.Green, true, Texts.modeTip, label, on) && !on)
+            if (S.Button(rect, label, null, S.Green, true, tip, label, on) && !on)
             {
                 config.mode = mode;
                 Changed(config);
