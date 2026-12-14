@@ -6,6 +6,7 @@ using Verse;
 namespace RitualControl
 {
     // The vanilla look; the UI Rethemed add-on replaces Current with its own skin when Core is active
+    [StaticConstructorOnStartup]
     public class Skin
     {
         // Session lifetime: loaded on first draw
