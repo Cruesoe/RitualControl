@@ -193,6 +193,8 @@ namespace RitualControl
             for (int i = 0; i < maps.Count; i++)
             {
                 if (!maps[i].IsPlayerHome) continue;
+                // A running ritual holds its spot, which the game then leaves out
+                if (Scheduler.RitualRunning(maps[i])) return null;
                 string? why;
                 try
                 {
