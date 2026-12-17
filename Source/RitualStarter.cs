@@ -176,14 +176,15 @@ namespace RitualControl
         private static string? Spots(RitualEntry entry, RitualConfig config, Map map)
         {
             Precept_Ritual ritual = entry.precept!;
+            string? firstFail = null;
             if (!ritual.activeObligations.NullOrEmpty())
             {
                 List<RitualObligation> obligations = ritual.activeObligations.ToList();
-                for (int i = 0; i < obligations.Count && candidates.Count < MaxCandidates; i++) AddSpots(ritual, obligations[i], map);
+                for (int i = 0; i < obligations.Count && candidates.Count < MaxCandidates; i++) AddSpots(ritual, obligations[i], map, ref firstFail);
             }
             else if (ritual.isAnytime)
             {
-                AddSpots(ritual, null, map);
+                AddSpots(ritual, null, map, ref firstFail);
             }
             else
             {
@@ -200,10 +201,10 @@ namespace RitualControl
                     candidates.Insert(0, first);
                 }
             }
-            return null;
+            return firstFail;
         }
 
-        private static void AddSpots(Precept_Ritual ritual, RitualObligation? obligation, Map map)
+        private static void AddSpots(Precept_Ritual ritual, RitualObligation? obligation, Map map, ref string? firstFail)
         {
             RitualObligationTargetFilter filter = ritual.obligationTargetFilter;
             IEnumerable<TargetInfo> targets;
@@ -220,7 +221,12 @@ namespace RitualControl
             {
                 if (candidates.Count >= MaxCandidates) return;
                 if (!target.IsValid || target.Map != map) continue;
-                if (!filter.CanUseTarget(target, obligation).canUse) continue;
+                RitualTargetUseReport use = filter.CanUseTarget(target, obligation);
+                if (!use.canUse)
+                {
+                    if (firstFail == null && !use.failReason.NullOrEmpty()) firstFail = use.failReason;
+                    continue;
+                }
                 candidates.Add(new Candidate { target = target, obligation = obligation });
             }
         }
