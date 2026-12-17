@@ -98,8 +98,10 @@ namespace RitualControl
             if (candidates.Count == 0)
             {
                 reason = none ?? "RitualControl_Status_NoSpot".Translate();
+                if (entry.kind == StartKind.Spot) config.spotProblem = SpotProblem(entry);
                 return false;
             }
+            config.spotProblem = null;
 
             Dialog_BeginRitual? best = null;
             float bestQuality = float.MinValue;
@@ -173,7 +175,52 @@ namespace RitualControl
             return true;
         }
 
-        private static string? Spots(RitualEntry entry, RitualConfig config, Map map)
+        // Why no home map could hold the ritual now; null when one could, or when that can't be told before it's due
+        public static string? SpotProblem(RitualEntry entry)
+        {
+            if (entry.locked != null) return null;
+            if (entry.kind == StartKind.Spot)
+            {
+                Precept_Ritual ritual = entry.precept!;
+                if (!ritual.isAnytime && ritual.activeObligations.NullOrEmpty() && entry.Date == null) return null;
+            }
+            else if (entry.kind != StartKind.Psychic)
+            {
+                return null;
+            }
+            string? first = null;
+            List<Map> maps = Find.Maps;
+            for (int i = 0; i < maps.Count; i++)
+            {
+                if (!maps[i].IsPlayerHome) continue;
+                string? why;
+                try
+                {
+                    why = entry.kind == StartKind.Psychic ? PsychicStarter.SpotProblem(entry, maps[i]) : SpotProblemOn(entry, maps[i]);
+                }
+                catch (Exception)
+                {
+                    // Left to the start attempt, which reports the error
+                    return null;
+                }
+                finally
+                {
+                    candidates.Clear();
+                }
+                if (why == null) return null;
+                first ??= why;
+            }
+            return first;
+        }
+
+        private static string? SpotProblemOn(RitualEntry entry, Map map)
+        {
+            string? why = Spots(entry, new RitualConfig(), map, true);
+            return candidates.Count > 0 ? null : why ?? "RitualControl_Status_NoSpot".Translate();
+        }
+
+        // early: a date ritual not yet due is checked as if it were
+        private static string? Spots(RitualEntry entry, RitualConfig config, Map map, bool early = false)
         {
             Precept_Ritual ritual = entry.precept!;
             string? firstFail = null;
@@ -182,7 +229,7 @@ namespace RitualControl
                 List<RitualObligation> obligations = ritual.activeObligations.ToList();
                 for (int i = 0; i < obligations.Count && candidates.Count < MaxCandidates; i++) AddSpots(ritual, obligations[i], map, ref firstFail);
             }
-            else if (ritual.isAnytime)
+            else if (ritual.isAnytime || early && entry.Date != null)
             {
                 AddSpots(ritual, null, map, ref firstFail);
             }
@@ -214,9 +261,11 @@ namespace RitualControl
             }
             catch (Exception ex)
             {
-                Log.WarningOnce("[Ritual Control] Couldn't list spots for " + ritual.def.defName + ": " + ex, ritual.Id ^ 0x5B07);
+                // An early check of a date ritual passes no obligation, which a modded filter may not expect
+                if (obligation != null || ritual.isAnytime) Log.WarningOnce("[Ritual Control] Couldn't list spots for " + ritual.def.defName + ": " + ex, ritual.Id ^ 0x5B07);
                 return;
             }
+            int before = candidates.Count;
             foreach (TargetInfo target in targets)
             {
                 if (candidates.Count >= MaxCandidates) return;
@@ -229,6 +278,24 @@ namespace RitualControl
                 }
                 candidates.Add(new Candidate { target = target, obligation = obligation });
             }
+            if (candidates.Count == before) firstFail ??= FirstRejection(filter, obligation, map);
+        }
+
+        // A filter's target list can leave out what it turns down, so its reason comes from asking about each thing of its kinds
+        private static string? FirstRejection(RitualObligationTargetFilter filter, RitualObligation? obligation, Map map)
+        {
+            List<ThingDef>? defs = filter.def?.thingDefs;
+            if (defs == null) return null;
+            for (int d = 0; d < defs.Count; d++)
+            {
+                List<Thing> things = map.listerThings.ThingsOfDef(defs[d]);
+                for (int i = 0; i < things.Count; i++)
+                {
+                    RitualTargetUseReport use = filter.CanUseTarget(things[i], obligation);
+                    if (!use.canUse && !use.failReason.NullOrEmpty()) return use.failReason;
+                }
+            }
+            return null;
         }
 
         public static List<TargetInfo> UsableSpots(RitualEntry entry, Map map)

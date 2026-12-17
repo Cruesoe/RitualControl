@@ -51,6 +51,15 @@ namespace RitualControl
             return has;
         }
 
+        public void CheckSpots()
+        {
+            List<RitualEntry> all = catalog.all;
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (TryGetConfig(all[i], out RitualConfig config) && config.enabled) config.CheckSpots(all[i]);
+            }
+        }
+
         public int LastStartOn(Map map) => mapLastStart.TryGetValue(map.uniqueID, out int tick) ? tick : -1;
 
         public void Notify_Started(Map map, RitualConfig config)

@@ -23,7 +23,7 @@ namespace RitualControl
                 if (entry.locked != null || !game.TryGetConfig(entry, out RitualConfig config) || !config.enabled) continue;
                 if (!Obliged(entry, config, out string waiting) || !Due(config, map, entry.Date != null, out waiting))
                 {
-                    config.SetStatus(waiting, false);
+                    config.SetStatus(config.spotProblem ?? waiting, config.spotProblem != null);
                     continue;
                 }
                 if (!checkedMap)
