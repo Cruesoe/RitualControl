@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -108,6 +109,11 @@ namespace RitualControl
                     : precept.isAnytime ? Texts.anytimeNote
                     : date != null ? "RitualControl_DateNote".Translate(date.DateString, RitualDate.MaxLateDays)
                     : Texts.dueNote;
+                if (entry.kind == StartKind.Spot)
+                {
+                    List<string> needs = precept.obligationTargetFilter.GetTargetInfos(null).ToList();
+                    if (needs.Count > 0) note += "\n\n" + "RitualFocusObjects".Translate() + ":\n" + needs.ToLineList("  - ", true);
+                }
             }
             Thing? pinned = config.pinned;
             pinnedLabel = pinned != null && pinned.Spawned ? (string)"RitualControl_SpotPinned".Translate(pinned.LabelCap, pinned.Map.Parent.LabelCap) : Texts.spotAny;
@@ -353,12 +359,7 @@ namespace RitualControl
             Messages.Message(reason, MessageTypeDefOf.RejectInput, false);
         }
 
-        private static void Changed(RitualConfig config)
-        {
-            config.status = "";
-            config.statusBad = false;
-            RitualControlGame.Changed();
-        }
+        private static void Changed(RitualConfig config) => config.ClearStatus();
 
         private static void Line(ref float y, float x, float width, string text, Color color)
         {

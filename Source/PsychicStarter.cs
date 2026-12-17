@@ -69,8 +69,10 @@ namespace RitualControl
             if (spots.Count == 0)
             {
                 reason = none ?? "RitualControl_Status_NoSpot".Translate();
+                config.spotProblem = RitualStarter.SpotProblem(entry);
                 return false;
             }
+            config.spotProblem = null;
 
             def.InitializeCast(map);
             PsychicRitualRoleAssignments? best = null;
@@ -163,6 +165,19 @@ namespace RitualControl
                 spots.Insert(0, pinned!);
             }
             return firstFail;
+        }
+
+        public static string? SpotProblem(RitualEntry entry, Map map)
+        {
+            try
+            {
+                string? why = Spots(entry.psychic!, new RitualConfig(), map);
+                return spots.Count > 0 ? null : why ?? "RitualControl_Status_NoSpot".Translate();
+            }
+            finally
+            {
+                spots.Clear();
+            }
         }
 
         public static List<TargetInfo> UsableSpots(RitualEntry entry, Map map)

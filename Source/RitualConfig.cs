@@ -33,6 +33,8 @@ namespace RitualControl
         // Not saved: the last check's result, shown in the tab
         public string status = "";
         public bool statusBad;
+        // Not saved: why no home map has a spot for it, from the last spot check
+        public string? spotProblem;
 
         public void SetStatus(string text, bool bad)
         {
@@ -40,6 +42,21 @@ namespace RitualControl
             status = text;
             statusBad = bad;
             RitualControlGame.Changed();
+        }
+
+        public void ClearStatus()
+        {
+            status = spotProblem ?? "";
+            statusBad = spotProblem != null;
+            RitualControlGame.Changed();
+        }
+
+        public void CheckSpots(RitualEntry entry)
+        {
+            string? before = spotProblem;
+            spotProblem = enabled ? RitualStarter.SpotProblem(entry) : null;
+            if (spotProblem != null) SetStatus(spotProblem, true);
+            else if (before != null && status == before) ClearStatus();
         }
 
         public void ExposeData()

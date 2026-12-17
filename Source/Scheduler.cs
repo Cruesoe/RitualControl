@@ -23,7 +23,7 @@ namespace RitualControl
                 if (entry.locked != null || !game.TryGetConfig(entry, out RitualConfig config) || !config.enabled) continue;
                 if (!Obliged(entry, config, out string waiting) || !Due(config, map, entry.Date != null, out waiting))
                 {
-                    config.SetStatus(waiting, false);
+                    config.SetStatus(config.spotProblem ?? waiting, config.spotProblem != null);
                     continue;
                 }
                 if (!checkedMap)
@@ -120,13 +120,15 @@ namespace RitualControl
             {
                 return "RitualControl_Status_Gap".Translate((last + settings.gapHours * TicksPerHour - now).ToStringTicksToPeriod());
             }
-            if (Find.IdeoManager.GetActiveRituals(map).Count > 0 || PsychicRitualRunning(map)) return "RitualControl_Status_RitualRunning".Translate();
+            if (RitualRunning(map)) return "RitualControl_Status_RitualRunning".Translate();
             if (GatheringsUtility.AnyLordJobPreventsNewRituals(map)) return "RitualControl_Status_Gathering".Translate();
             if (settings.waitForSafety && map.dangerWatcher.DangerRating != StoryDanger.None) return "RitualControl_Status_Danger".Translate();
             if (settings.waitForFires && FireInHome(map)) return "RitualControl_Status_Fire".Translate();
             if (settings.waitForPatients && UrgentPatient(map)) return "RitualControl_Status_Patient".Translate();
             return null;
         }
+
+        public static bool RitualRunning(Map map) => Find.IdeoManager.GetActiveRituals(map).Count > 0 || PsychicRitualRunning(map);
 
         private static bool PsychicRitualRunning(Map map)
         {

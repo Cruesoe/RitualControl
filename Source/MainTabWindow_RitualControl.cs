@@ -101,6 +101,7 @@ namespace RitualControl
             Texts.Load();
             sortList ??= MakeSortList();
             Game?.catalog.Refresh();
+            Game?.CheckSpots();
             shownVersion = -1;
             shownCatalog = -1;
             shownList = -1;
@@ -504,18 +505,18 @@ namespace RitualControl
             RitualConfig config = game.ConfigFor(entry);
             if (config.enabled || !entry.caution)
             {
-                SetEnabled(config, !config.enabled);
+                SetEnabled(entry, config, !config.enabled);
                 return;
             }
-            Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(entry.psychic != null ? Texts.cautionPsychicConfirm : Texts.cautionConfirm, () => SetEnabled(config, true), destructive: true));
+            Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(entry.psychic != null ? Texts.cautionPsychicConfirm : Texts.cautionConfirm, () => SetEnabled(entry, config, true), destructive: true));
         }
 
-        public static void SetEnabled(RitualConfig config, bool value)
+        private static void SetEnabled(RitualEntry entry, RitualConfig config, bool value)
         {
             config.enabled = value;
-            config.status = "";
-            config.statusBad = false;
-            RitualControlGame.Changed();
+            config.spotProblem = null;
+            config.ClearStatus();
+            config.CheckSpots(entry);
         }
     }
 }
