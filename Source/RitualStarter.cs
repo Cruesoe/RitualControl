@@ -15,6 +15,7 @@ namespace RitualControl
         private const int MaxCandidates = 12;
 
         private static readonly FieldInfo? AssignmentsField = typeof(Dialog_BeginRitual).GetField("assignments", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+        private static readonly FieldInfo? FilterField = typeof(Dialog_BeginRitual).GetField("filter", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
         private static readonly MethodInfo? StartMethod = typeof(Dialog_BeginLordJob).GetMethod("Start", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public, null, Type.EmptyTypes, null);
         private static readonly MethodInfo? BlockingIssuesMethod = typeof(Dialog_BeginLordJob).GetMethod("BlockingIssues", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public, null, Type.EmptyTypes, null);
         private static bool reportedMissing;
@@ -59,7 +60,7 @@ namespace RitualControl
                 reason = entry.locked;
                 return false;
             }
-            if (AssignmentsField == null || StartMethod == null)
+            if (AssignmentsField == null || FilterField == null || StartMethod == null)
             {
                 if (!reportedMissing)
                 {
@@ -134,6 +135,7 @@ namespace RitualControl
                     firstFail ??= "RitualControl_Status_CantBegin".Translate();
                     continue;
                 }
+                Fill(dialog, assignments, ritual, candidate.target);
                 why = Arrange(assignments, config, candidate.target, ritual);
                 if (why != null)
                 {
@@ -356,6 +358,16 @@ namespace RitualControl
                 candidates.Add(new Candidate { target = target, organizer = pawn, ability = ability });
             }
             return firstFail ?? "RitualControl_Status_NoOrganizer".Translate();
+        }
+
+        // The dialog only fills its participants when it opens, which a dialog that's never shown doesn't do
+        private static void Fill(Dialog_BeginRitual dialog, RitualRoleAssignments assignments, Precept_Ritual ritual, TargetInfo target)
+        {
+            if (assignments.Participants.Count > 0) return;
+            assignments.FillPawns(FilterField!.GetValue(dialog) as Dialog_BeginRitual.PawnFilter, target);
+            RitualOutcomeEffectWorker? outcome = ritual.outcomeEffect;
+            if (outcome?.def?.comps == null) return;
+            foreach (RitualOutcomeComp comp in outcome.def.comps) comp.Notify_AssignmentsChanged(assignments, outcome.DataForComp(comp));
         }
 
         // Takes out pawns the rules spare, refills roles they left and trims spectators; returns why it can't go ahead
