@@ -140,6 +140,9 @@
   <RitualControl_Status_Waiting>Waiting for {0}</RitualControl_Status_Waiting>
   <RitualControl_Status_Done>Already held today</RitualControl_Status_Done>
   <RitualControl_Status_Gap>Another ritual ran recently; next start in {0}</RitualControl_Status_Gap>
+  <RitualControl_Status_AnotherRan>Another ritual ran recently</RitualControl_Status_AnotherRan>
+  <RitualControl_Status_Missed>Couldn't start last time: {0}</RitualControl_Status_Missed>
+  <RitualControl_Message_Missed>{0} couldn't start in time: {1}</RitualControl_Message_Missed>
   <RitualControl_Status_RitualRunning>Another ritual is under way</RitualControl_Status_RitualRunning>
   <RitualControl_Status_Gathering>A gathering is under way</RitualControl_Status_Gathering>
   <RitualControl_Status_Danger>Waiting for the colony to be safe</RitualControl_Status_Danger>

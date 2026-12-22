@@ -117,7 +117,7 @@ namespace RitualControl
             }
             Thing? pinned = config.pinned;
             pinnedLabel = pinned != null && pinned.Spawned ? (string)"RitualControl_SpotPinned".Translate(pinned.LabelCap, pinned.Map.Parent.LabelCap) : Texts.spotAny;
-            status = config.status.NullOrEmpty() ? "" : (string)"RitualControl_LastStatus".Translate(config.status);
+            status = config.status.NullOrEmpty() || config.status == config.MissedText ? config.status : (string)"RitualControl_LastStatus".Translate(config.status);
         }
 
         private void Schedule(ref float y, float x, float width, RitualEntry entry, RitualConfig config)
@@ -359,7 +359,11 @@ namespace RitualControl
             Messages.Message(reason, MessageTypeDefOf.RejectInput, false);
         }
 
-        private static void Changed(RitualConfig config) => config.ClearStatus();
+        private static void Changed(RitualConfig config)
+        {
+            config.ForgetHeld();
+            config.ClearStatus();
+        }
 
         private static void Line(ref float y, float x, float width, string text, Color color)
         {
