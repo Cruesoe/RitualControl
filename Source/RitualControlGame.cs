@@ -67,6 +67,7 @@ namespace RitualControl
             int now = Find.TickManager.TicksGame;
             mapLastStart[map.uniqueID] = now;
             config.lastStartTick = now;
+            config.ForgetHeld();
             Changed();
         }
 

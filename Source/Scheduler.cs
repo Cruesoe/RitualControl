@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -23,7 +24,9 @@ namespace RitualControl
                 if (entry.locked != null || !game.TryGetConfig(entry, out RitualConfig config) || !config.enabled) continue;
                 if (!Obliged(entry, config, out string waiting) || !Due(config, map, entry.Date != null, out waiting))
                 {
-                    config.SetStatus(config.spotProblem ?? waiting, config.spotProblem != null);
+                    CloseHours(entry, config, map);
+                    string? problem = config.spotProblem ?? config.MissedText;
+                    config.SetStatus(problem ?? waiting, problem != null);
                     continue;
                 }
                 if (!checkedMap)
@@ -34,6 +37,7 @@ namespace RitualControl
                 if (mapBlock != null)
                 {
                     config.SetStatus(mapBlock, false);
+                    config.Hold(GapTicks(map, game) > 0 ? "RitualControl_Status_AnotherRan".Translate() : mapBlock, map);
                     continue;
                 }
                 if (RitualStarter.TryStart(entry, config, map, false, out string reason))
@@ -44,8 +48,37 @@ namespace RitualControl
                 else
                 {
                     config.SetStatus(reason, true);
+                    if (!OnCooldown(entry, config, map)) config.Hold(reason, map);
                 }
             }
+        }
+
+        // Turns a reason held on this map into a missed start, unless the ritual was held some other way since
+        private static void CloseHours(RitualEntry entry, RitualConfig config, Map map)
+        {
+            if (config.held == null && config.missed == null) return;
+            Precept_Ritual? ritual = entry.precept;
+            bool heldSince = ritual != null && (ritual.lastFinishedTick >= config.heldTick || RitualUtility.GetActiveRitualsForPrecept(ritual).Any());
+            if (heldSince || Find.TickManager.TicksGame - config.heldTick > TicksPerDay)
+            {
+                config.ForgetHeld();
+                return;
+            }
+            if (config.held == null || config.heldMap != map.uniqueID) return;
+            config.missed = config.held;
+            config.held = null;
+            if (ritual != null && !ritual.isAnytime && entry.kind == StartKind.Spot)
+            {
+                Messages.Message("RitualControl_Message_Missed".Translate(entry.label, config.missed), MessageTypeDefOf.NegativeEvent);
+            }
+        }
+
+        // Waiting out a repeat penalty or cooldown is expected, not a missed start
+        private static bool OnCooldown(RitualEntry entry, RitualConfig config, Map map)
+        {
+            if (entry.psychic != null) return !Find.PsychicRitualManager.CanInvoke(entry.psychic, map).Accepted;
+            Precept_Ritual ritual = entry.precept!;
+            return config.waitOutPenalty && ritual.RepeatPenaltyActive || ritual.abilityOnCooldownUntilTick > Find.TickManager.TicksGame;
         }
 
         // A ritual held only when due needs an active obligation, and a date ritual one no more days old than allowed
@@ -114,18 +147,21 @@ namespace RitualControl
         public static string? MapBlock(Map map, RitualControlGame game)
         {
             RitualControlSettings settings = RitualControlMod.Settings;
-            int last = game.LastStartOn(map);
-            int now = Find.TickManager.TicksGame;
-            if (last >= 0 && now - last < settings.gapHours * TicksPerHour)
-            {
-                return "RitualControl_Status_Gap".Translate((last + settings.gapHours * TicksPerHour - now).ToStringTicksToPeriod());
-            }
+            int gap = GapTicks(map, game);
+            if (gap > 0) return "RitualControl_Status_Gap".Translate(gap.ToStringTicksToPeriod());
             if (RitualRunning(map)) return "RitualControl_Status_RitualRunning".Translate();
             if (GatheringsUtility.AnyLordJobPreventsNewRituals(map)) return "RitualControl_Status_Gathering".Translate();
             if (settings.waitForSafety && map.dangerWatcher.DangerRating != StoryDanger.None) return "RitualControl_Status_Danger".Translate();
             if (settings.waitForFires && FireInHome(map)) return "RitualControl_Status_Fire".Translate();
             if (settings.waitForPatients && UrgentPatient(map)) return "RitualControl_Status_Patient".Translate();
             return null;
+        }
+
+        // Ticks left of the wait after the last automatic start on the map
+        private static int GapTicks(Map map, RitualControlGame game)
+        {
+            int last = game.LastStartOn(map);
+            return last < 0 ? 0 : last + RitualControlMod.Settings.gapHours * TicksPerHour - Find.TickManager.TicksGame;
         }
 
         public static bool RitualRunning(Map map) => Find.IdeoManager.GetActiveRituals(map).Count > 0 || PsychicRitualRunning(map);

@@ -29,6 +29,12 @@ namespace RitualControl
         public Pawn? target;
         public int maxChanters = NoLimit;
         public int lastStartTick = -1;
+        // Why the last check while due couldn't start it, until it starts or its hours close
+        public string? held;
+        public int heldTick = -1;
+        public int heldMap = -1;
+        // The last held reason once its hours closed without a start
+        public string? missed;
 
         // Not saved: the last check's result, shown in the tab
         public string status = "";
@@ -44,10 +50,26 @@ namespace RitualControl
             RitualControlGame.Changed();
         }
 
+        public string? MissedText => missed == null ? null : (string)"RitualControl_Status_Missed".Translate(missed);
+
+        public void Hold(string reason, Map map)
+        {
+            held = reason;
+            heldTick = Find.TickManager.TicksGame;
+            heldMap = map.uniqueID;
+            missed = null;
+        }
+
+        public void ForgetHeld()
+        {
+            held = null;
+            missed = null;
+        }
+
         public void ClearStatus()
         {
-            status = spotProblem ?? "";
-            statusBad = spotProblem != null;
+            status = spotProblem ?? MissedText ?? "";
+            statusBad = status.Length > 0;
             RitualControlGame.Changed();
         }
 
@@ -88,6 +110,10 @@ namespace RitualControl
             Scribe_References.Look(ref target, "target");
             Scribe_Values.Look(ref maxChanters, "maxChanters", NoLimit);
             Scribe_Values.Look(ref lastStartTick, "lastStartTick", -1);
+            Scribe_Values.Look(ref held, "held");
+            Scribe_Values.Look(ref heldTick, "heldTick", -1);
+            Scribe_Values.Look(ref heldMap, "heldMap", -1);
+            Scribe_Values.Look(ref missed, "missed");
         }
 
         public static bool Gone(Pawn? pawn) => pawn != null && (pawn.Dead || pawn.Destroyed || pawn.Discarded);

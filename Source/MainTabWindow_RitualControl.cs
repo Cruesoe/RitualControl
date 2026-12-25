@@ -515,6 +515,7 @@ namespace RitualControl
         {
             config.enabled = value;
             config.spotProblem = null;
+            config.ForgetHeld();
             config.ClearStatus();
             config.CheckSpots(entry);
         }
